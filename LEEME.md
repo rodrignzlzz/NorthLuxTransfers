@@ -41,9 +41,24 @@ Pon estos archivos en `site/media/` con estos nombres exactos:
 
 Mientras falte un archivo, se ve la ilustración en su lugar.
 
-## Cómo subirla
+## Cómo se publica (GitHub Pages)
 
-Cualquier alojamiento de webs estáticas sirve: Vercel, Netlify, Cloudflare Pages o el hosting de tu dominio. Hay que subir **el contenido de la carpeta `site/`** y apuntar el dominio a ese alojamiento.
+La web se publica sola en GitHub Pages cada vez que subes un cambio a la rama `main`. El archivo `.github/workflows/pages.yml` ejecuta `build.py` y publica la carpeta `site/`.
+
+Configuración inicial, solo una vez, en GitHub:
+
+1. Si tu cuenta es gratuita, el repositorio tiene que ser público: Settings > General > Danger Zone > Change visibility > Public.
+2. Settings > Pages > Build and deployment > Source: **GitHub Actions**.
+3. Pestaña Actions > "Publicar web" > Run workflow (o sube cualquier cambio).
+
+La web queda en `https://rodrignzlzz.github.io/NorthLuxTransfers/`.
+
+### Usar tu propio dominio
+
+1. En Settings > Pages > Custom domain, escribe tu dominio (por ejemplo `northluxurytransfers.com`) y guarda.
+2. En el panel de tu dominio, crea los registros DNS que indica GitHub: cuatro registros A a 185.199.108.153, 185.199.109.153, 185.199.110.153 y 185.199.111.153, y un CNAME de `www` a `rodrignzlzz.github.io`.
+3. Cuando GitHub lo verifique, marca "Enforce HTTPS".
+4. Comprueba que `DOMAIN` en `build.py` es ese mismo dominio.
 
 ## Después de publicar, para el SEO
 
