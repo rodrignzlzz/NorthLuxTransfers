@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Sistema
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editores y herramientas
+.vscode/
+.idea/
+.claude/
+.vercel/
+.netlify/
+
+# Secretos
+.env
+.env.*
+
+# Dependencias
+node_modules/

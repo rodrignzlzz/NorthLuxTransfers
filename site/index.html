@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Traslados privados de lujo en Mallorca | North Luxury Transfers</title>
+<meta name="description" content="Traslados privados de lujo en Mallorca: chófer y Mercedes desde el aeropuerto de Palma a Pollença, Alcúdia, Formentor y toda la isla. Precio cerrado y reserva por WhatsApp.">
+<link rel="canonical" href="https://northluxurytransfers.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="North Luxury Transfers">
+<meta property="og:title" content="Traslados privados de lujo en Mallorca | North Luxury Transfers">
+<meta property="og:description" content="Traslados privados de lujo en Mallorca: chófer y Mercedes desde el aeropuerto de Palma a Pollença, Alcúdia, Formentor y toda la isla. Precio cerrado y reserva por WhatsApp.">
+<meta property="og:url" content="https://northluxurytransfers.com/">
+<meta property="og:image" content="https://northluxurytransfers.com/media/og.jpg">
+<meta property="og:locale" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="media/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LocalBusiness", "@id": "https://northluxurytransfers.com/#empresa", "name": "North Luxury Transfers", "description": "Traslados privados de lujo con chófer en Mallorca desde el aeropuerto y el puerto de Palma.", "url": "https://northluxurytransfers.com/", "telephone": "+34600123456", "email": "hola@northluxurytransfers.com", "image": "https://northluxurytransfers.com/media/og.jpg", "priceRange": "€€€", "address": {"@type": "PostalAddress", "addressLocality": "Alcúdia", "addressRegion": "Illes Balears", "addressCountry": "ES"}, "areaServed": {"@type": "Place", "name": "Mallorca"}, "openingHours": "Mo-Su 00:00-23:59"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cómo se confirma la reserva?", "acceptedAnswer": {"@type": "Answer", "text": "Al pulsar \"Enviar solicitud por WhatsApp\" se abre un chat con nosotros con todos los datos del traslado. Revisamos la disponibilidad y te confirmamos la reserva por ese mismo chat, normalmente en pocos minutos."}}, {"@type": "Question", "name": "¿Qué pasa si mi vuelo se retrasa?", "acceptedAnswer": {"@type": "Answer", "text": "Con tu número de vuelo seguimos la hora real de aterrizaje y el chófer ajusta la recogida. Los 60 minutos de espera gratis empiezan cuando aterriza el avión."}}, {"@type": "Question", "name": "¿Dónde me espera el chófer?", "acceptedAnswer": {"@type": "Answer", "text": "En la salida de llegadas del aeropuerto de Palma, planta 0, con un cartel con tu nombre. Recibirás su teléfono el día anterior."}}, {"@type": "Question", "name": "¿Puedo cancelar o cambiar la reserva?", "acceptedAnswer": {"@type": "Answer", "text": "Cancelación gratuita hasta 24 horas antes. Los cambios de hora o vuelo se hacen por WhatsApp sin coste."}}, {"@type": "Question", "name": "¿Cómo se paga?", "acceptedAnswer": {"@type": "Answer", "text": "Con tarjeta o en efectivo al chófer, o por enlace de pago al confirmar la reserva. El precio es el mismo."}}, {"@type": "Question", "name": "¿Hacéis servicios por horas o excursiones?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. Chófer a disposición para cenas, bodas, golf o rutas por Formentor, Sa Calobra y Valldemossa."}}]}</script>
+</head>
+<body data-dest="pollenca">
+<nav class="nav" aria-label="Principal">
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="North Luxury Transfers, inicio"><b>NORTH</b><span>LUXURY TRANSFERS</span></a>
+    <ul>
+      <li><a href="#destinos">Destinos</a></li>
+      <li><a href="#flota">Flota</a></li>
+      <li><a href="#reserva">Tarifas</a></li>
+      <li><a href="#faq">Preguntas</a></li>
+    </ul>
+    <a class="btn" href="#reserva">Reservar</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <svg id="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+  <!-- Vídeo de portada: pon el archivo en media/hero.mp4 (y opcional media/hero.webm). Hasta entonces se ve la ilustración. -->
+  <video id="hv" muted loop playsinline preload="auto" aria-hidden="true"><source src="media/hero.webm" type="video/webm"><source src="media/hero.mp4" type="video/mp4"></video>
+  <div class="shade"></div>
+  <div class="htext">
+    <h1>Traslados privados de lujo en Mallorca</h1>
+    <p>Tu chófer te espera en el aeropuerto de Palma y te lleva en Mercedes a Pollença, Alcúdia, Formentor o cualquier punto de la isla. Precio cerrado, sin colas.</p>
+    <div class="acts">
+      <a class="btn" href="#reserva">Ver precio</a>
+      <a class="btn ghost" href="https://wa.me/34600123456">Escribir por WhatsApp</a>
+    </div>
+  </div>
+</header>
+
+<div class="bar">
+  <form id="mini">
+    <div><label for="mto">¿A dónde vas?</label><select id="mto"></select></div>
+    <div><label for="mdate">Fecha de llegada</label><input id="mdate" type="date"></div>
+    <div><label for="mpax">Pasajeros</label><select id="mpax"></select></div>
+    <button class="btn" type="submit">Ver precio y reservar</button>
+    <p class="from" id="mfrom"></p>
+  </form>
+</div>
+
+<section class="band" id="galeria" aria-labelledby="galt">
+  <div class="wrap">
+    <div class="head">
+      <div><h2 id="galt">Nuestra Mercedes Clase V</h2><p class="lead" style="margin-top:12px">Así viajarás desde que sales del aeropuerto hasta la puerta de tu hotel.</p></div>
+      <div class="gnav"><button type="button" id="gprev" aria-label="Foto anterior">‹</button><button type="button" id="gnext" aria-label="Foto siguiente">›</button></div>
+    </div>
+    <div class="gal" id="gal" tabindex="0" aria-label="Galería de fotos del vehículo"></div>
+  </div>
+</section>
+
+<section class="band" id="destinos" style="padding-top:0">
+  <div class="wrap">
+    <div class="head">
+      <h2>El norte de la isla, a la puerta de tu hotel</h2>
+      <p class="lead">Precio cerrado por vehículo desde el aeropuerto de Palma. Elige destino para ver la ruta.</p>
+    </div>
+    <div class="cards">
+<a class="pc" href="traslado-aeropuerto-palma-formentor.html"><svg data-scene="formentor" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg><h3>Formentor</h3><p><span>65 min desde el aeropuerto</span><b>desde 150 €</b></p></a>
+<a class="pc" href="traslado-aeropuerto-palma-pollenca.html"><svg data-scene="pollenca" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg><h3>Pollença</h3><p><span>50 min desde el aeropuerto</span><b>desde 130 €</b></p></a>
+<a class="pc" href="traslado-aeropuerto-palma-alcudia.html"><svg data-scene="alcudia" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg><h3>Alcúdia</h3><p><span>50 min desde el aeropuerto</span><b>desde 130 €</b></p></a>
+<a class="pc" href="traslado-aeropuerto-palma-soller.html"><svg data-scene="soller" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg><h3>Sóller</h3><p><span>35 min desde el aeropuerto</span><b>desde 100 €</b></p></a>
+<a class="pc" href="traslado-aeropuerto-palma-centro.html"><svg data-scene="palma" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg><h3>Palma centro</h3><p><span>15 min desde el aeropuerto</span><b>desde 70 €</b></p></a>
+<a class="pc" href="traslado-aeropuerto-palma-cala-dor.html"><svg data-scene="calador" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg><h3>Cala d&#x27;Or</h3><p><span>55 min desde el aeropuerto</span><b>desde 130 €</b></p></a>
+    </div>
+    <h3 style="margin-top:56px">Todos los traslados desde el aeropuerto</h3>
+    <ul class="alld"><li><a href="traslado-aeropuerto-palma-formentor.html">Aeropuerto → Formentor<span>desde 150 €</span></a></li><li><a href="traslado-aeropuerto-palma-pollenca.html">Aeropuerto → Pollença<span>desde 130 €</span></a></li><li><a href="traslado-aeropuerto-palma-alcudia.html">Aeropuerto → Alcúdia<span>desde 130 €</span></a></li><li><a href="traslado-aeropuerto-palma-can-picafort.html">Aeropuerto → Can Picafort<span>desde 120 €</span></a></li><li><a href="traslado-aeropuerto-palma-soller.html">Aeropuerto → Sóller<span>desde 100 €</span></a></li><li><a href="traslado-aeropuerto-palma-valldemossa.html">Aeropuerto → Valldemossa<span>desde 90 €</span></a></li><li><a href="traslado-aeropuerto-palma-port-andratx.html">Aeropuerto → Port d&#x27;Andratx<span>desde 100 €</span></a></li><li><a href="traslado-aeropuerto-palma-centro.html">Aeropuerto → Palma centro<span>desde 70 €</span></a></li><li><a href="traslado-aeropuerto-palma-cala-ratjada.html">Aeropuerto → Cala Ratjada<span>desde 160 €</span></a></li><li><a href="traslado-aeropuerto-palma-porto-cristo.html">Aeropuerto → Porto Cristo<span>desde 140 €</span></a></li><li><a href="traslado-aeropuerto-palma-cala-dor.html">Aeropuerto → Cala d&#x27;Or<span>desde 130 €</span></a></li><li><a href="traslado-aeropuerto-palma-colonia-sant-jordi.html">Aeropuerto → Colònia de Sant Jordi<span>desde 115 €</span></a></li></ul>
+  </div>
+</section>
+
+<section class="band cabin">
+  <div class="wrap">
+    <svg id="cab" viewBox="0 0 700 500" aria-hidden="true"></svg>
+    <div>
+      <h2>Un salón privado sobre ruedas</h2>
+      <p class="lead">Asientos de piel, climatización individual y un chófer que conoce cada curva de la Serra de Tramuntana.</p>
+      <ul class="perks">
+        <li><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="none" stroke="#34c3c0" stroke-width="1.5"/><path d="M11 23l6-2 7-8c1.3-1.3 3.4-.8 3.4.9l-5 9 5 6-1.7 1.7-6.8-4.2-5 2.5-1.7-1.7 3.4-3.4z" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg><span><b>Seguimiento de tu vuelo</b>Si se retrasa, ajustamos la recogida sin coste.</span></li>
+        <li><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="none" stroke="#34c3c0" stroke-width="1.5"/><circle cx="20" cy="15" r="4" fill="none" stroke="#fff" stroke-width="1.6"/><path d="M12 29v-3a8 8 0 0 1 16 0v3" fill="none" stroke="#fff" stroke-width="1.6"/></svg><span><b>Chófer bilingüe con cartel</b>Te espera en llegadas con tu nombre.</span></li>
+        <li><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="none" stroke="#34c3c0" stroke-width="1.5"/><path d="M17 11h6v4l2 3v11h-10v-11l2-3z" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg><span><b>Agua, wifi y cargadores</b>Y sillas infantiles sin coste.</span></li>
+        <li><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="none" stroke="#34c3c0" stroke-width="1.5"/><path d="M13 20.5l4.5 4.5 9-10" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Precio cerrado por vehículo</b>Peajes, equipaje y 60 min de espera incluidos.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="flota">
+  <div class="wrap">
+    <div class="head">
+      <h2>Flota premium</h2>
+      <p class="lead">Vehículos negros de menos de tres años, revisados y desinfectados antes de cada servicio.</p>
+    </div>
+    <div class="fleet">
+<article class="car"><svg data-car="sedan" aria-hidden="true"></svg><h3>Mercedes Clase E</h3><p>Berlina ejecutiva para parejas y viajes de negocios.</p><dl><div><dt>Pasajeros</dt><dd>3</dd></div><div><dt>Maletas</dt><dd>3</dd></div><div><dt>Desde</dt><dd>70 €</dd></div></dl></article>
+<article class="car"><svg data-car="van" aria-hidden="true"></svg><h3>Mercedes Clase V</h3><p>Monovolumen VIP con asientos enfrentados, ideal para familias.</p><dl><div><dt>Pasajeros</dt><dd>7</dd></div><div><dt>Maletas</dt><dd>7</dd></div><div><dt>Desde</dt><dd>90 €</dd></div></dl></article>
+<article class="car"><svg data-car="bus" aria-hidden="true"></svg><h3>Sprinter VIP</h3><p>Para grupos, bodas y golf, con espacio para palos y bicis.</p><dl><div><dt>Pasajeros</dt><dd>16</dd></div><div><dt>Maletas</dt><dd>16</dd></div><div><dt>Desde</dt><dd>160 €</dd></div></dl></article>
+    </div>
+  </div>
+</section>
+
+<section class="band routes">
+  <div class="wrap">
+    <div class="head">
+      <h2>Calcula tu traslado</h2>
+      <p class="lead">Precio por trayecto y vehículo, no por persona. Toca un destino en el mapa o elígelo en la lista.</p>
+    </div>
+    <div class="grid">
+      <div class="fig"><svg id="map" class="map" viewBox="0 0 1010 800" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Mapa de Mallorca con la ruta al destino elegido"></svg></div>
+      <form class="quote" id="reserva" novalidate>
+        <div class="row">
+          <div class="f"><label for="from">Recogida</label><select id="from"><option value="pmi">Aeropuerto de Palma (PMI)</option><option value="port">Puerto de Palma (cruceros)</option></select></div>
+          <div class="f"><label for="to">Destino</label><select id="to"></select></div>
+        </div>
+        <div class="row">
+          <div class="f"><label for="date">Fecha</label><input id="date" type="date" required></div>
+          <div class="f"><label for="time">Hora de llegada</label><input id="time" type="time" value="14:30" required></div>
+        </div>
+        <div class="row">
+          <div class="f"><label id="paxl">Pasajeros</label>
+            <div class="step" role="group" aria-labelledby="paxl"><button type="button" id="pm" aria-label="Quitar pasajero">−</button><output id="pax" aria-live="polite">2</output><button type="button" id="pp" aria-label="Añadir pasajero">+</button></div></div>
+          <div class="f"><label for="flight">Nº de vuelo (opcional)</label><input id="flight" placeholder="Ej. VY3902" autocomplete="off"></div>
+        </div>
+        <div class="row"><div class="f"><label for="name">Nombre para el cartel</label><input id="name" placeholder="Nombre y apellido" autocomplete="name"></div></div>
+        <div class="f"><label for="notes">Comentarios (sillas infantiles, golf, bicis)</label><textarea id="notes" rows="2" placeholder="Ej. una silla para un niño de 3 años"></textarea></div>
+        <label class="chk"><input type="checkbox" id="ret"> Añadir vuelta al aeropuerto (5 % de descuento)</label>
+        <div class="total">
+          <div><small id="tsub">Precio total, ida</small><div class="price" id="price">—</div></div>
+          <div class="veh" id="veh"></div>
+        </div>
+        <a class="btn send" id="send" href="https://wa.me/34600123456" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.6 8.2c.2-.5.5-.5.8-.5h.6c.2 0 .4 0 .5.4l.7 1.7c.1.2 0 .4-.1.6l-.5.6c-.1.1-.2.3 0 .5.6 1 1.4 1.8 2.5 2.4.2.1.4.1.5-.1l.6-.7c.2-.2.3-.2.6-.1l1.6.8c.2.1.4.2.4.4 0 .4-.1 1-.6 1.4-.5.4-1.4.7-2.4.4-2.6-.8-4.6-3-5.3-5.3-.2-.8 0-1.6.1-1.9z" fill="currentColor"/></svg>Enviar solicitud por WhatsApp</a>
+        <p class="note">Se abrirá WhatsApp con tu solicitud ya escrita. Pulsa enviar y te confirmamos la reserva por ese chat. <span id="extra"></span></p>
+        <button type="button" class="linkbtn" id="copy">¿No se abre WhatsApp? Copiar el mensaje</button>
+      </form>
+    </div>
+  </div>
+</section>
+<section class="band" id="como">
+  <div class="wrap">
+    <div class="head"><h2>Así de sencillo</h2></div>
+    <ol class="steps">
+      <li><h3>Envía tu solicitud</h3><p>Elige destino, fecha y pasajeros y pulsa el botón de WhatsApp. El mensaje se escribe solo.</p></li>
+      <li><h3>Te confirmamos por WhatsApp</h3><p>Revisamos la disponibilidad y te confirmamos la reserva con el nombre y el teléfono de tu chófer.</p>
+        <div class="sign" aria-hidden="true"><small>NORTH LUXURY TRANSFERS</small>Sr. y Sra. Müller</div></li>
+      <li><h3>Te recibimos en llegadas</h3><p>Tu chófer te espera con un cartel con tu nombre, se ocupa de las maletas y te lleva directo a tu hotel.</p></li>
+    </ol>
+  </div>
+</section>
+<section class="band" id="faq">
+  <div class="wrap faq">
+    <div><h2>Preguntas frecuentes</h2><p class="note">Condiciones de ejemplo: ajústalas a las de tu empresa.</p></div>
+    <div>
+<details open><summary>¿Cómo se confirma la reserva?</summary><p>Al pulsar &quot;Enviar solicitud por WhatsApp&quot; se abre un chat con nosotros con todos los datos del traslado. Revisamos la disponibilidad y te confirmamos la reserva por ese mismo chat, normalmente en pocos minutos.</p></details>
+<details><summary>¿Qué pasa si mi vuelo se retrasa?</summary><p>Con tu número de vuelo seguimos la hora real de aterrizaje y el chófer ajusta la recogida. Los 60 minutos de espera gratis empiezan cuando aterriza el avión.</p></details>
+<details><summary>¿Dónde me espera el chófer?</summary><p>En la salida de llegadas del aeropuerto de Palma, planta 0, con un cartel con tu nombre. Recibirás su teléfono el día anterior.</p></details>
+<details><summary>¿Puedo cancelar o cambiar la reserva?</summary><p>Cancelación gratuita hasta 24 horas antes. Los cambios de hora o vuelo se hacen por WhatsApp sin coste.</p></details>
+<details><summary>¿Cómo se paga?</summary><p>Con tarjeta o en efectivo al chófer, o por enlace de pago al confirmar la reserva. El precio es el mismo.</p></details>
+<details><summary>¿Hacéis servicios por horas o excursiones?</summary><p>Sí. Chófer a disposición para cenas, bodas, golf o rutas por Formentor, Sa Calobra y Valldemossa.</p></details>
+    </div>
+  </div>
+</section>
+<section class="band cta">
+  <svg id="cta" viewBox="0 0 1600 400" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+  <div class="wrap">
+    <div>
+      <h2>Empieza las vacaciones en la puerta de llegadas</h2>
+      <p>Envía tu solicitud y te confirmamos por WhatsApp en minutos.</p>
+    </div>
+    <div class="acts">
+      <a class="btn" href="#reserva">Reservar traslado</a>
+      <a class="btn ghost" href="https://wa.me/34600123456">WhatsApp +34 600 123 456</a>
+    </div>
+  </div>
+</section>
+<footer class="band">
+  <div class="wrap">
+    <div>
+      <a class="logo" href="index.html"><b>NORTH</b><span>LUXURY TRANSFERS</span></a>
+      <p style="margin-top:16px;max-width:30em">Traslados privados de lujo desde el aeropuerto y el puerto de Palma al norte de Mallorca y a toda la isla.</p>
+      <ul style="margin-top:16px"><li>+34 600 123 456</li><li>hola@northluxurytransfers.com</li><li>WhatsApp 24 h</li></ul>
+    </div>
+    <div><h3>Norte de Mallorca</h3><ul><li><a href="traslado-aeropuerto-palma-formentor.html">Formentor</a></li><li><a href="traslado-aeropuerto-palma-pollenca.html">Pollença</a></li><li><a href="traslado-aeropuerto-palma-alcudia.html">Alcúdia</a></li><li><a href="traslado-aeropuerto-palma-can-picafort.html">Can Picafort</a></li></ul></div>
+    <div><h3>Oeste y Palma</h3><ul><li><a href="traslado-aeropuerto-palma-soller.html">Sóller</a></li><li><a href="traslado-aeropuerto-palma-valldemossa.html">Valldemossa</a></li><li><a href="traslado-aeropuerto-palma-centro.html">Palma centro</a></li><li><a href="traslado-aeropuerto-palma-port-andratx.html">Port d&#x27;Andratx</a></li></ul></div>
+    <div><h3>Este y Sur</h3><ul><li><a href="traslado-aeropuerto-palma-cala-ratjada.html">Cala Ratjada</a></li><li><a href="traslado-aeropuerto-palma-porto-cristo.html">Porto Cristo</a></li><li><a href="traslado-aeropuerto-palma-cala-dor.html">Cala d&#x27;Or</a></li><li><a href="traslado-aeropuerto-palma-colonia-sant-jordi.html">Colònia de Sant Jordi</a></li></ul></div>
+  </div>
+  <div class="legal"><span>© 2026 North Luxury Transfers · Licencia VTC PM-0000</span><span>Teléfono, email, licencia y precios son de ejemplo.</span></div>
+</footer>
+<script src="js/data.js"></script>
+<script src="js/site.js"></script>
+</body>
+</html>
