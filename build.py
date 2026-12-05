@@ -100,29 +100,13 @@ for d in DESTS:
     d["img"] = f"media/destino-{d['id']}.jpg"
 MAXPAX = max(v["pax"] for v in VEHICLES)
 
-# ------------------------------------------------------------------ ICONOS
-def ico(path):
-    return f'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">{path}</svg>'
-
-WA_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.6 8.2c.2-.5.5-.5.8-.5h.6c.2 0 .4 0 .5.4l.7 1.7c.1.2 0 .4-.1.6l-.5.6c-.1.1-.2.3 0 .5.6 1 1.4 1.8 2.5 2.4.2.1.4.1.5-.1l.6-.7c.2-.2.3-.2.6-.1l1.6.8c.2.1.4.2.4.4 0 .4-.1 1-.6 1.4-.5.4-1.4.7-2.4.4-2.6-.8-4.6-3-5.3-5.3-.2-.8 0-1.6.1-1.9z" fill="currentColor"/></svg>'
-I_ARROW = ico('<path d="M5 12h14M13 6l6 6-6 6"/>')
-I_CLOCK = ico('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>')
-I_USER = ico('<circle cx="12" cy="8" r="4"/><path d="M4 21v-1a8 8 0 0 1 16 0v1"/>')
-I_TAG = ico('<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.3"/>')
-I_CHECK = ico('<path d="M5 12.5l4.5 4.5L19 7"/>')
-I_SEAT = ico('<path d="M7 4v9a2 2 0 0 0 2 2h7v5M7 9h7"/><path d="M5 20h14"/>')
-I_BAG = ico('<rect x="5" y="8" width="14" height="12" rx="2"/><path d="M9 8V5h6v3M9 12v4M15 12v4"/>')
-I_WIFI = ico('<path d="M3 9a14 14 0 0 1 18 0M6 12.5a9 9 0 0 1 12 0M9 16a4.5 4.5 0 0 1 6 0"/><circle cx="12" cy="19" r=".8"/>')
-I_SNOW = ico('<path d="M12 3v18M4.2 7.5l15.6 9M19.8 7.5l-15.6 9"/>')
-I_DROP = ico('<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/>')
-I_CHILD = ico('<circle cx="12" cy="6" r="3"/><path d="M6 21v-5a6 6 0 0 1 12 0v5M9 21v-4M15 21v-4"/>')
-I_PHONE = ico('<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>')
+# ------------------------------------------------------------------ PIEZAS
+WA_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M8.6 8.2c.2-.5.5-.5.8-.5h.6c.2 0 .4 0 .5.4l.7 1.7c.1.2 0 .4-.1.6l-.5.6c-.1.1-.2.3 0 .5.6 1 1.4 1.8 2.5 2.4.2.1.4.1.5-.1l.6-.7c.2-.2.3-.2.6-.1l1.6.8c.2.1.4.2.4.4 0 .4-.1 1-.6 1.4-.5.4-1.4.7-2.4.4-2.6-.8-4.6-3-5.3-5.3-.2-.8 0-1.6.1-1.9z" fill="currentColor"/></svg>'
 
 def wa(text=None):
     from urllib.parse import quote
     return f"https://wa.me/{PHONE_WA}" + (f"?text={quote(text)}" if text else "")
 
-# ------------------------------------------------------------------ PIEZAS
 def head(title, desc, url, ld, og_title=None):
     lds = "\n".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in ld)
     return f"""<!DOCTYPE html>
@@ -133,7 +117,7 @@ def head(title, desc, url, ld, og_title=None):
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
 <link rel="canonical" href="{url}">
-<meta name="theme-color" content="#0b0b0c">
+<meta name="theme-color" content="#ffffff">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="North Luxury Transfers">
 <meta property="og:title" content="{e(og_title or title)}">
@@ -145,37 +129,36 @@ def head(title, desc, url, ld, og_title=None):
 <link rel="icon" href="media/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500&family=Hanken+Grotesk:wght@300..600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/site.css">
 {lds}
 </head>"""
 
-LOGO = '<span class="mk" aria-hidden="true">N</span><span><b>NORTH LUXURY</b><small>TRANSFERS · MALLORCA</small></span>'
+LOGO = '<b>NORTH LUXURY</b><small>Transfers · Mallorca</small>'
 
 def nav(home):
     pre = "" if home else "index.html"
-    return f"""<nav class="nav" id="nav" aria-label="Principal">
-  <div class="wrap">
-    <a class="logo" href="index.html" aria-label="North Luxury Transfers, inicio">{LOGO}</a>
+    return f"""<header class="top" id="nav">
+  <a class="logo" href="index.html" aria-label="North Luxury Transfers, inicio">{LOGO}</a>
+  <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="menu">Menú</button>
+  <nav aria-label="Principal">
     <ul id="menu">
-      <li><a href="{pre}#servicios">Servicios</a></li>
       <li><a href="{pre}#vehiculo">Clase V</a></li>
+      <li><a href="{pre}#servicios">Servicios</a></li>
       <li><a href="{pre}#destinos">Destinos</a></li>
       <li><a href="#faq">Preguntas</a></li>
-      <li><a href="{wa()}">{PHONE_LABEL}</a></li>
+      <li><a href="{wa()}">WhatsApp</a></li>
+      <li><a href="#reserva">Reservar</a></li>
     </ul>
-    <a class="btn line" href="#reserva">Reservar</a>
-    <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú"><span></span><span></span><span></span></button>
-  </div>
-</nav>"""
+  </nav>
+</header>"""
 
-def booking(title, lead, paper=False):
-    return f"""<section class="band{' paper' if paper else ''} routes">
+def booking(title, lead):
+    return f"""<section class="band routes">
   <div class="wrap">
     <div class="head">
-      <p class="eyebrow">Reserva</p>
       <h2>{title}</h2>
-      <p class="lead">{lead}</p>
+      <p>{lead}</p>
     </div>
     <div class="grid">
       <div class="fig"><svg id="map" class="map" viewBox="0 0 1010 800" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Mapa de Mallorca con la ruta al destino elegido"></svg></div>
@@ -209,18 +192,18 @@ def booking(title, lead, paper=False):
 </section>"""
 
 def postcard(d):
-    return f"""<a class="pc rv" href="{d['file']}"><img src="{d['img']}" alt="{e(d['n'])}, Mallorca" loading="lazy" decoding="async"><div><h3>{e(d['n'])}</h3><p><span>{d['m']} min desde el aeropuerto</span><b>desde {eur(d['lo'])}</b></p></div></a>"""
+    return f"""<a class="tile rv" href="{d['file']}"><div class="ph"><img src="{d['img']}" alt="{e(d['n'])}, Mallorca" loading="lazy" decoding="async"></div><h3>{e(d['n'])}</h3><p>{d['m']} min desde el aeropuerto · desde {eur(d['lo'])}</p></a>"""
 
 def all_dests(exclude=None):
     zones = ["Norte", "Oeste", "Palma", "Este", "Sur"]
     items = [d for z in zones for d in DESTS if d["zona"] == z and d["id"] != exclude]
     return '<ul class="alld">' + "".join(f'<li><a href="{d["file"]}">Aeropuerto → {e(d["n"])}<span>desde {eur(d["lo"])}</span></a></li>' for d in items) + "</ul>"
 
-def steps(paper=True):
-    return f"""<section class="band{' paper' if paper else ''}" id="como">
+def steps():
+    return """<section class="band" id="como">
   <div class="wrap">
-    <div class="head"><p class="eyebrow">Cómo funciona</p><h2>Reserva en tres pasos</h2></div>
-    <ol class="steps">
+    <div class="head"><h2>Reserva en tres pasos</h2></div>
+    <ol class="cols3">
       <li class="rv"><h3>Envía tu solicitud</h3><p>Elige destino, fecha y pasajeros y pulsa el botón de WhatsApp. El mensaje se escribe solo.</p></li>
       <li class="rv"><h3>Te confirmamos por WhatsApp</h3><p>Revisamos la disponibilidad y te confirmamos la reserva con el nombre y el teléfono de tu chófer.</p></li>
       <li class="rv"><h3>Te recibimos en llegadas</h3><p>Tu chófer te espera con un cartel con tu nombre, se ocupa de las maletas y te lleva directo a tu hotel.</p></li>
@@ -228,13 +211,14 @@ def steps(paper=True):
   </div>
 </section>"""
 
-def faq_html(items, paper=False):
+def faq_html(items):
     det = "\n".join(f'<details{" open" if i == 0 else ""}><summary>{e(q)}</summary><p>{e(a)}</p></details>' for i, (q, a) in enumerate(items))
-    return f"""<section class="band{' paper' if paper else ''}" id="faq">
-  <div class="wrap faq">
-    <div><p class="eyebrow">Dudas</p><h2>Preguntas frecuentes</h2><p class="note">Condiciones de ejemplo: ajústalas a las de tu empresa.</p></div>
-    <div>
+    return f"""<section class="band" id="faq">
+  <div class="wrap">
+    <div class="head"><h2>Preguntas frecuentes</h2></div>
+    <div class="faq">
 {det}
+      <p class="note">Condiciones de ejemplo: ajústalas a las de tu empresa.</p>
     </div>
   </div>
 </section>"""
@@ -243,16 +227,12 @@ def faq_ld(items):
     return {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q, a in items]}
 
 def cta(title):
-    return f"""<section class="band cta">
+    return f"""<section class="panel rv">
   <img src="media/carretera-formentor.jpg" alt="" loading="lazy" decoding="async">
-  <div class="wrap">
-    <p class="eyebrow">Reserva tu traslado</p>
+  <div class="cap">
     <h2>{e(title)}</h2>
     <p>Envía tu solicitud y te confirmamos por WhatsApp en minutos.</p>
-    <div class="acts">
-      <a class="btn" href="#reserva">Reservar traslado</a>
-      <a class="btn ghost" href="{wa()}">{I_PHONE}{PHONE_LABEL}</a>
-    </div>
+    <a class="lnk" href="#reserva">Reservar traslado</a><a class="lnk" href="{wa()}">{PHONE_LABEL}</a>
   </div>
 </section>"""
 
@@ -263,8 +243,8 @@ def footer():
   <div class="wrap">
     <div>
       <a class="logo" href="index.html">{LOGO}</a>
-      <p class="fabout">Traslados privados de lujo en Mercedes Clase V desde el aeropuerto y el puerto de Palma al norte de Mallorca y a toda la isla.</p>
-      <ul><li><a href="{wa()}">{PHONE_LABEL}</a></li><li><a href="mailto:{EMAIL}">{EMAIL}</a></li><li>WhatsApp 24 h</li></ul>
+      <p class="fabout">Traslados privados en Mercedes Clase V desde el aeropuerto y el puerto de Palma a toda Mallorca.</p>
+      <ul><li><a href="{wa()}">{PHONE_LABEL}</a></li><li><a href="mailto:{EMAIL}">{EMAIL}</a></li></ul>
     </div>
     <div><h3>Norte de Mallorca</h3><ul>{col(["Norte"])}</ul></div>
     <div><h3>Oeste y Palma</h3><ul>{col(["Oeste","Palma"])}</ul></div>
@@ -283,21 +263,20 @@ def scripts():
 def offers(d):
     out = []
     for v in VEHICLES:
-        out.append(f"""<article class="offer rv">
-  <img src="media/{v['img']}" alt="{e(v['n'])} negra con la puerta lateral abierta" loading="lazy" decoding="async">
-  <div class="in">
-    <p class="eyebrow">Aeropuerto → {e(d['n'])}</p>
+        out.append(f"""<div class="offer rv">
+  <div class="ph"><img src="media/{v['img']}" alt="{e(v['n'])} negra con la puerta lateral abierta" loading="lazy" decoding="async"></div>
+  <div>
     <h3>{e(v['n'])}</h3>
     <p>{e(v['d'])}</p>
     <div class="amt">{eur(d['p'][v['pi']])}<small>por vehículo, solo ida</small></div>
-    <ul>
-      <li>{I_CHECK}Hasta {v['pax']} pasajeros y {v['bags']} maletas</li>
-      <li>{I_CHECK}Peajes y 60 minutos de espera incluidos</li>
-      <li>{I_CHECK}Sillas infantiles sin coste</li>
+    <ul class="incl">
+      <li>Hasta {v['pax']} pasajeros y {v['bags']} maletas</li>
+      <li>Peajes y 60 minutos de espera incluidos</li>
+      <li>Sillas infantiles sin coste</li>
     </ul>
     <a class="btn" href="#reserva" data-pick data-pax="2">Reservar por WhatsApp</a>
   </div>
-</article>""")
+</div>""")
     return "\n".join(out)
 
 ORG = {"@context":"https://schema.org","@type":"LocalBusiness","@id":f"{DOMAIN}/#empresa","name":"North Luxury Transfers",
@@ -327,9 +306,8 @@ SERVICES = [
 def home():
     v = VEHICLES[0]
     cards = "\n".join(postcard(byid[k]) for k in HOME_CARDS)
-    lo = min(d["lo"] for d in DESTS)
     svcs = "\n".join(
-        f'<a class="svc rv" href="{h if h.startswith("#") else wa(h)}"><img src="media/{f}" alt="{e(alt)}" loading="lazy" decoding="async"><span class="arr">{I_ARROW}</span><div><h3>{e(t)}</h3><p>{e(p)}</p></div></a>'
+        f'<a class="tile rv" href="{h if h.startswith("#") else wa(h)}"><div class="ph"><img src="media/{f}" alt="{e(alt)}" loading="lazy" decoding="async"></div><h3>{e(t)}</h3><p>{e(p)}</p></a>'
         for f, alt, t, p, h in SERVICES)
     return head("Traslados privados de lujo en Mallorca | North Luxury Transfers",
                 "Traslados privados de lujo en Mallorca: chófer y Mercedes Clase V desde el aeropuerto de Palma a Pollença, Alcúdia, Formentor y toda la isla. Precio cerrado y reserva por WhatsApp.",
@@ -337,110 +315,81 @@ def home():
 {body_open('pollenca')}
 {nav(True)}
 
-<header class="hero" id="top">
+<main>
+<section class="panel hero" id="top">
   <!-- Vídeo de portada: media/hero.mp4. La imagen media/hero.jpg se ve mientras carga. -->
   <video id="hv" muted loop playsinline preload="auto" poster="media/hero.jpg" aria-hidden="true"><source src="media/hero.mp4" type="video/mp4"></video>
-  <div class="shade"></div>
-  <div class="wrap htext">
-    <p class="eyebrow">Traslados privados en Mallorca</p>
-    <h1>Tu chófer privado en <em>Mercedes Clase V</em></h1>
-    <p class="sub">Te esperamos en el aeropuerto de Palma y te llevamos a Pollença, Alcúdia, Formentor o cualquier punto de la isla. Precio cerrado, sin colas y sin compartir vehículo.</p>
-    <div class="acts">
-      <a class="btn" href="#reserva">Reservar traslado</a>
-      <a class="btn ghost" href="{wa()}">{WA_ICON}Escribir por WhatsApp</a>
-    </div>
-    <ul class="ticks"><li>Precio cerrado por vehículo</li><li>Seguimiento de tu vuelo</li><li>60 min de espera incluidos</li></ul>
+  <div class="cap">
+    <h1>Tu chófer privado en Mallorca</h1>
+    <p>Traslados en Mercedes Clase V desde el aeropuerto de Palma a cualquier punto de la isla.</p>
+    <a class="lnk" href="#reserva">Reservar traslado</a>
   </div>
-</header>
+</section>
 
 <div class="bar">
   <form id="mini">
     <div><label for="mto">¿A dónde vas?</label><select id="mto"></select></div>
     <div><label for="mdate">Fecha de llegada</label><input id="mdate" type="date"></div>
     <div><label for="mpax">Pasajeros</label><select id="mpax"></select></div>
-    <button class="btn" type="submit">Ver precio y reservar</button>
+    <button class="btn" type="submit">Ver precio</button>
     <p class="from" id="mfrom"></p>
   </form>
 </div>
 
-<section class="stats" aria-label="El servicio en cifras">
+<section class="band" id="porque">
   <div class="wrap">
-    <ul>
-      <li><b><em data-count="{len(DESTS)}">{len(DESTS)}</em></b><span>destinos en toda la isla</span></li>
-      <li><b><em data-count="{v['pax']}">{v['pax']}</em></b><span>pasajeros con su equipaje</span></li>
-      <li><b><em data-count="60">60</em><i>min</i></b><span>de espera incluidos</span></li>
-      <li><b><em data-count="24">24</em><i>h</i></b><span>todos los días del año</span></li>
+    <div class="head" style="margin-bottom:20px"><h2>Llegar a Mallorca sin preocuparte de nada</h2></div>
+    <p class="lead">Te esperamos en llegadas con un cartel con tu nombre y te llevamos directo a tu hotel, sin colas y sin compartir vehículo.</p>
+    <ul class="cols3">
+      <li class="rv"><b>Precio cerrado</b><span>Pagas por vehículo, no por persona. Peajes, equipaje y sillas infantiles incluidos.</span></li>
+      <li class="rv"><b>Seguimiento de tu vuelo</b><span>Si se adelanta o se retrasa, ajustamos la recogida sin coste. 60 minutos de espera incluidos.</span></li>
+      <li class="rv"><b>Chófer profesional</b><span>Se ocupa de las maletas, conoce la isla y habla tu idioma.</span></li>
     </ul>
   </div>
 </section>
 
-<section class="band" id="porque">
+<section id="vehiculo">
+  <div class="panel rv">
+    <img src="media/vclass-frontal.jpg" alt="Frontal de una Mercedes negra con los faros encendidos al anochecer" loading="lazy" decoding="async">
+    <div class="cap">
+      <h2>{e(v['n'])}</h2>
+      <p>Un salón privado sobre ruedas para hasta {v['pax']} pasajeros, con todo su equipaje.</p>
+      <a class="lnk" href="#reserva">Ver precio de mi traslado</a>
+    </div>
+  </div>
   <div class="wrap">
-    <div class="head">
-      <p class="eyebrow">Por qué elegirnos</p>
-      <h2>Llegar a Mallorca sin preocuparte de nada</h2>
+    <div class="gal">
+      <figure class="rv"><img src="media/interior-asientos.jpg" alt="Asientos de piel negra en el interior de una Mercedes Clase V" loading="lazy" decoding="async"><figcaption>Interior de piel</figcaption></figure>
+      <figure class="rv"><img src="media/vclass-lateral.jpg" alt="Mercedes negra con la puerta lateral abierta" loading="lazy" decoding="async"><figcaption>Puerta lateral amplia</figcaption></figure>
+      <figure class="rv"><img src="media/vclass-puerta.jpg" alt="Parte trasera de una Mercedes negra" loading="lazy" decoding="async"><figcaption>Maletero amplio</figcaption></figure>
+      <figure class="rv"><img src="media/vclass-luces.jpg" alt="Frontal de una Mercedes Clase V con las luces encendidas" loading="lazy" decoding="async"><figcaption>A cualquier hora</figcaption></figure>
     </div>
-    <div class="trio">
-      <article class="feat rv"><div class="ic">{I_CLOCK}</div><h3>Puntualidad</h3><p>Seguimos tu vuelo en tiempo real. Si se adelanta o se retrasa, ajustamos la recogida sin coste.</p></article>
-      <article class="feat rv"><div class="ic">{I_USER}</div><h3>Chófer profesional</h3><p>Te espera en llegadas con un cartel con tu nombre, se ocupa de las maletas y habla tu idioma.</p></article>
-      <article class="feat rv"><div class="ic">{I_TAG}</div><h3>Precio cerrado</h3><p>Pagas por vehículo, no por persona. Peajes, equipaje y sillas infantiles están incluidos.</p></article>
-    </div>
+    <ul class="specs">
+      <li>Hasta {v['pax']} pasajeros</li>
+      <li>{v['bags']} maletas grandes</li>
+      <li>Asientos de piel</li>
+      <li>Climatización por zonas</li>
+      <li>Wifi y cargadores USB</li>
+      <li>Agua fría a bordo</li>
+      <li>Sillas infantiles sin coste</li>
+      <li>Revisada antes de cada servicio</li>
+    </ul>
   </div>
 </section>
 
-<section class="band paper" id="servicios">
+<section class="band" id="servicios">
   <div class="wrap">
-    <div class="head">
-      <p class="eyebrow">Servicios</p>
-      <h2>Todo lo que necesitas para moverte por la isla</h2>
-    </div>
-    <div class="svcs">
+    <div class="head"><h2>Servicios</h2></div>
+    <div class="tiles">
 {svcs}
     </div>
   </div>
 </section>
 
-<section class="band dark" id="vehiculo">
+<section class="band" id="destinos" style="padding-top:0">
   <div class="wrap">
-    <div class="veh2">
-      <div class="pic rv"><img src="media/vclass-frontal.jpg" alt="Frontal de una Mercedes negra con los faros encendidos al anochecer" loading="lazy" decoding="async"></div>
-      <div>
-        <p class="eyebrow">Nuestro vehículo</p>
-        <h2>{e(v['n'])}</h2>
-        <p class="lead" style="margin-top:16px">Un salón privado sobre ruedas: viajas con los tuyos, con espacio de sobra y sin paradas hasta la puerta de tu hotel.</p>
-        <ul class="specs">
-          <li>{I_USER}Hasta {v['pax']} pasajeros</li>
-          <li>{I_BAG}{v['bags']} maletas grandes</li>
-          <li>{I_SEAT}Asientos de piel</li>
-          <li>{I_SNOW}Climatización por zonas</li>
-          <li>{I_WIFI}Wifi y cargadores USB</li>
-          <li>{I_DROP}Agua fría a bordo</li>
-          <li>{I_CHILD}Sillas infantiles sin coste</li>
-          <li>{I_CHECK}Revisada antes de cada servicio</li>
-        </ul>
-        <div class="tag">
-          <p>Traslados desde<b>{eur(lo)}</b></p>
-          <a class="btn" href="#reserva">Ver precio de mi traslado</a>
-        </div>
-      </div>
-    </div>
-    <div class="gal">
-      <figure class="rv"><img src="media/vclass-luces.jpg" alt="Frontal de una Mercedes Clase V con las luces encendidas" loading="lazy" decoding="async"><figcaption>Recogidas a cualquier hora</figcaption></figure>
-      <figure class="rv"><img src="media/interior-asientos.jpg" alt="Asientos de piel negra en el interior de una Mercedes Clase V" loading="lazy" decoding="async"><figcaption>Interior de piel</figcaption></figure>
-      <figure class="rv"><img src="media/vclass-lateral.jpg" alt="Mercedes negra con la puerta lateral abierta" loading="lazy" decoding="async"><figcaption>Puerta lateral amplia</figcaption></figure>
-      <figure class="rv"><img src="media/vclass-puerta.jpg" alt="Parte trasera de una Mercedes negra" loading="lazy" decoding="async"><figcaption>Maletero para todo el equipaje</figcaption></figure>
-    </div>
-  </div>
-</section>
-
-<section class="band" id="destinos">
-  <div class="wrap">
-    <div class="head">
-      <p class="eyebrow">Destinos</p>
-      <h2>El norte de la isla, a la puerta de tu hotel</h2>
-      <p class="lead">Precio cerrado por vehículo desde el aeropuerto de Palma.</p>
-    </div>
-    <div class="cards">
+    <div class="head"><h2>Destinos</h2><p>Precio cerrado por vehículo desde el aeropuerto de Palma.</p></div>
+    <div class="tiles t3">
 {cards}
     </div>
     <h3 class="sub3">Todos los traslados desde el aeropuerto</h3>
@@ -448,10 +397,11 @@ def home():
   </div>
 </section>
 
-{steps()}
-{booking("Calcula tu traslado", "Precio por trayecto y vehículo, no por persona. Toca un destino en el mapa o elígelo en la lista.")}
-{faq_html(HOME_FAQ, paper=True)}
+{steps().replace('class="band" id="como"', 'class="band" id="como" style="padding-top:0"')}
+{booking("Calcula tu traslado", "Precio por trayecto y vehículo, no por persona. Toca un destino en el mapa o elígelo en la lista.").replace('class="band routes"', 'class="band routes" style="padding-top:0"')}
+{faq_html(HOME_FAQ).replace('class="band" id="faq"', 'class="band" id="faq" style="padding-top:0"')}
 {cta("Empieza las vacaciones en la puerta de llegadas")}
+</main>
 {footer()}
 """ + scripts()
 
@@ -482,50 +432,40 @@ def dest_page(d):
     others = [x for x in DESTS if x["id"] != d["id"]]
     others.sort(key=lambda x: (x["zona"] != d["zona"], x["m"]))
     other_cards = "\n".join(postcard(x) for x in others[:3])
-    zona = "Palma de Mallorca" if d["zona"] == "Palma" else f"{d['zona']} de Mallorca"
     return head(title, desc, d["url"], [ORG, service, crumbs, faq_ld(faq)], og_title=f"Traslado aeropuerto de Palma a {d['n']}") + f"""
 {body_open(d['id'])}
 {nav(False)}
 
-<header class="dhero" id="top">
-  <img src="{d['img']}" alt="" decoding="async" fetchpriority="high">
-  <div class="shade"></div>
-  <div class="wrap in">
-    <ol class="crumbs"><li><a href="index.html">Inicio</a></li><li><a href="index.html#destinos">Traslados</a></li><li aria-current="page">{e(d['n'])}</li></ol>
-    <p class="eyebrow">Traslado privado · {e(zona)}</p>
-    <h1>Del aeropuerto de Palma a <em>{e(d['n'])}</em></h1>
-    <p class="sub">{e(d['intro'])}</p>
-    <div class="acts">
-      <a class="btn" href="#reserva">Reservar por WhatsApp</a>
-      <a class="btn ghost" href="#precios">Ver precio</a>
-    </div>
-    <dl class="facts">
-      <div><dt>Duración aproximada</dt><dd>{d['m']} min</dd></div>
-      <div><dt>Distancia aproximada</dt><dd>{d['km']} km</dd></div>
-      <div><dt>Precio por vehículo</dt><dd>desde {eur(d['lo'])}</dd></div>
-    </dl>
-  </div>
-</header>
-
-<section class="band" id="precios">
-  <div class="wrap">
-    <div class="head">
-      <p class="eyebrow">Tarifa</p>
-      <h2>Precio del aeropuerto a {e(d['n'])}</h2>
-      <p class="lead">Precio cerrado por vehículo, no por persona. Suplemento nocturno de 22:00 a 06:00: +{NIGHT} €. Precios de ejemplo.</p>
-    </div>
-{offers(d)}
+<main>
+<ol class="crumbs"><li><a href="index.html">Inicio</a></li><li><a href="index.html#destinos">Traslados</a></li><li aria-current="page">{e(d['n'])}</li></ol>
+<section class="panel hero" id="top">
+  <img src="{d['img']}" alt="{e(d['n'])}, Mallorca" decoding="async" fetchpriority="high">
+  <div class="cap">
+    <h1>Traslado privado del aeropuerto de Palma a {e(d['n'])}</h1>
+    <p>Unos {d['m']} minutos en Mercedes Clase V con chófer, desde {eur(d['lo'])} por vehículo.</p>
+    <a class="lnk" href="#reserva">Reservar por WhatsApp</a>
   </div>
 </section>
 
-{booking("Solicita tu traslado", "El destino ya está elegido. Completa la fecha, la hora y los pasajeros y envíanos la solicitud por WhatsApp.", paper=True)}
+<section class="band" id="precios">
+  <div class="wrap">
+    <p class="lead">{e(d['intro'])}</p>
+    <dl class="cols3" style="margin-bottom:clamp(60px,9vw,104px)">
+      <div class="rv"><dt>Duración aproximada</dt><dd>{d['m']} min</dd></div>
+      <div class="rv"><dt>Distancia aproximada</dt><dd>{d['km']} km</dd></div>
+      <div class="rv"><dt>Precio por vehículo</dt><dd>desde {eur(d['lo'])}</dd></div>
+    </dl>
+{offers(d)}
+    <p class="note" style="margin-top:28px;text-align:center">Precio cerrado por vehículo, no por persona. Suplemento nocturno de 22:00 a 06:00: +{NIGHT} €. Precios de ejemplo.</p>
+  </div>
+</section>
 
-<section class="band">
+{booking("Solicita tu traslado", "El destino ya está elegido. Completa la fecha, la hora y los pasajeros y envíanos la solicitud por WhatsApp.").replace('class="band routes"', 'class="band routes" style="padding-top:0"')}
+
+<section class="band" style="padding-top:0">
   <div class="wrap about">
     <div class="txt">
-      <p class="eyebrow">El trayecto</p>
       <h2>Del aeropuerto de Palma a {e(d['n'])}</h2>
-      <p>{e(d['intro'])}</p>
       <p>{e(d['body'])}</p>
       <p>Tu chófer te espera en la salida de llegadas con un cartel con tu nombre, sigue tu vuelo por si se retrasa y te ayuda con el equipaje hasta la puerta.</p>
       <h3>Qué ver cerca</h3>
@@ -545,13 +485,13 @@ def dest_page(d):
   </div>
 </section>
 
-{steps()}
-{faq_html(faq)}
+{steps().replace('class="band" id="como"', 'class="band" id="como" style="padding-top:0"')}
+{faq_html(faq).replace('class="band" id="faq"', 'class="band" id="faq" style="padding-top:0"')}
 
-<section class="band paper">
+<section class="band" style="padding-top:0">
   <div class="wrap">
-    <div class="head"><p class="eyebrow">Más destinos</p><h2>Otros traslados desde el aeropuerto</h2></div>
-    <div class="cards">
+    <div class="head"><h2>Otros traslados desde el aeropuerto</h2></div>
+    <div class="tiles t3">
 {other_cards}
     </div>
     {all_dests(d['id'])}
@@ -559,19 +499,21 @@ def dest_page(d):
 </section>
 
 {cta(f"Tu chófer a {d['n']} te espera al aterrizar")}
+</main>
 {footer()}
 """ + scripts()
 
 def page404():
     return head("Página no encontrada | North Luxury Transfers", "La página que buscas no existe.", f"{DOMAIN}/404.html", [ORG]).replace(
-        '<link rel="canonical"', '<meta name="robots" content="noindex">\n<link rel="canonical"') + """
+        '<link rel="canonical"', '<meta name="robots" content="noindex">\n<link rel="canonical"') + f"""
 <body>
-<main class="page404"><div class="wrap"><p class="eyebrow" style="color:var(--gold)">Error 404</p><h1>Esta página no existe</h1><p>Puede que el enlace haya cambiado. Vuelve al inicio o escríbenos por WhatsApp.</p><a class="btn" href="index.html">Ir al inicio</a></div></main>
+<header class="top"><a class="logo" href="index.html">{LOGO}</a></header>
+<main class="page404"><div class="wrap"><h1>Esta página no existe</h1><p>Puede que el enlace haya cambiado. Vuelve al inicio o escríbenos por WhatsApp.</p><a class="btn" href="index.html">Ir al inicio</a></div></main>
 </body>
 </html>
 """
 
-FAVICON = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#0b0b0c"/><circle cx="32" cy="32" r="21" fill="none" stroke="#c9973f" stroke-width="3"/><path d="M24 42V22l16 20V22" fill="none" stroke="#c9973f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>\n'
+FAVICON = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="#000"/><path d="M22 44V20l20 24V20" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="square" stroke-linejoin="miter"/></svg>\n'
 
 # ------------------------------------------------------------------ ESCRIBIR
 def write(rel, text):
