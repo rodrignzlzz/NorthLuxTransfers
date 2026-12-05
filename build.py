@@ -7,7 +7,7 @@ Cambia los datos de abajo (teléfono, dominio, precios, textos) y vuelve a ejecu
 import json, html, datetime, pathlib
 
 # ------------------------------------------------------------------ AJUSTES
-DOMAIN = "https://northluxtransfers.com"      # sin barra final
+DOMAIN = "https://www.northluxtransfers.com"      # sin barra final
 PHONE_WA = "34600123456"                         # WhatsApp sin + ni espacios (EJEMPLO)
 PHONE_LABEL = "+34 600 123 456"                   # como se muestra en la web (EJEMPLO)
 EMAIL = "hola@northluxtransfers.com"           # (EJEMPLO)

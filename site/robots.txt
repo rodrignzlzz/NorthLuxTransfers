@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://northluxtransfers.com/sitemap.xml
+Sitemap: https://www.northluxtransfers.com/sitemap.xml

@@ -15,7 +15,7 @@ La web lista para subir está en la carpeta **`site/`**. Es una web estática: n
 
 Abre `build.py` y cambia las líneas de **AJUSTES** del principio:
 
-- `DOMAIN`: tu dominio, por ejemplo `https://northluxtransfers.com`.
+- `DOMAIN`: tu dominio, por ejemplo `https://www.northluxtransfers.com`.
 - `PHONE_WA` y `PHONE_LABEL`: tu número de WhatsApp.
 - `EMAIL` y `LICENCIA`.
 - Los precios (`p`), los minutos (`m`) y los textos de cada destino, en la lista `DESTS`.
@@ -55,7 +55,7 @@ La web queda en `https://rodrignzlzz.github.io/NorthLuxTransfers/`.
 
 ### Usar tu propio dominio
 
-1. En Settings > Pages > Custom domain, escribe tu dominio (por ejemplo `northluxtransfers.com`) y guarda.
+1. En Settings > Pages > Custom domain, escribe tu dominio (`www.northluxtransfers.com`) y guarda.
 2. En el panel de tu dominio, crea los registros DNS que indica GitHub: cuatro registros A a 185.199.108.153, 185.199.109.153, 185.199.110.153 y 185.199.111.153, y un CNAME de `www` a `rodrignzlzz.github.io`.
 3. Cuando GitHub lo verifique, marca "Enforce HTTPS".
 4. Comprueba que `DOMAIN` en `build.py` es ese mismo dominio.
