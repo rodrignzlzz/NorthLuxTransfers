@@ -30,16 +30,19 @@ Así se regeneran todas las páginas con los datos nuevos. No edites los `.html`
 
 ## Fotos y vídeo
 
-Pon estos archivos en `site/media/` con estos nombres exactos:
+Están en `site/media/`. Ahora son fotos y un vídeo de bancos de imágenes gratuitos (Unsplash y Pexels, de uso libre también comercial). Para poner los tuyos, guarda tu archivo con el mismo nombre y se cambia solo en la web.
 
 | Archivo | Dónde sale |
 | --- | --- |
-| `hero.mp4` (y opcional `hero.webm`) | Vídeo de la portada. Horizontal, de 10 a 20 segundos, sin sonido, menos de 8 MB. |
-| `galeria-1.jpg` a `galeria-5.jpg` | Galería: montaña, interior, llegada al hotel, maletero y aeropuerto. Horizontales, unos 1600 px de ancho. |
+| `hero.mp4` y `hero.jpg` | Vídeo de la portada y la imagen que se ve mientras carga. Horizontal, sin sonido, menos de 8 MB. |
+| `vclass-frontal.jpg` | Foto grande de la sección "Nuestro vehículo". |
+| `vclass-luces.jpg`, `interior-asientos.jpg`, `vclass-lateral.jpg`, `vclass-puerta.jpg` | Las cuatro fotos pequeñas del vehículo. `vclass-lateral.jpg` sale también en las páginas de destino. |
+| `aeropuerto.jpg`, `sa-calobra.jpg`, `villa.jpg`, `puerto.jpg` | Las cuatro tarjetas de servicios. |
+| `destino-…jpg` | Una foto por destino (tarjetas y cabecera de cada página). |
+| `carretera-formentor.jpg` | Fondo del bloque final "Reserva tu traslado". |
 | `og.jpg` | La imagen que aparece al compartir la web en WhatsApp o en redes. 1200 x 630 px. |
-| `favicon.png` | El icono de la pestaña. 512 x 512 px. |
 
-Mientras falte un archivo, se ve la ilustración en su lugar.
+Las fotos del vehículo son de una Mercedes parecida, no de la tuya: conviene cambiarlas por fotos reales en cuanto las tengas.
 
 ## Cómo se publica (GitHub Pages)
 
