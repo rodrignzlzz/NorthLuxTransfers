@@ -33,19 +33,23 @@ Así se regeneran todas las páginas con los datos nuevos. No edites los `.html`
 
 ## Fotos y vídeo
 
-Están en `site/media/`. Ahora son fotos y un vídeo de bancos de imágenes gratuitos (Unsplash y Pexels, de uso libre también comercial). Para poner los tuyos, guarda tu archivo con el mismo nombre y se cambia solo en la web.
+Están en `site/media/`. Ahora son fotos de bancos de imágenes gratuitos (Unsplash y Pexels, de uso libre también comercial). Para poner las tuyas, guarda tu archivo con el mismo nombre y se cambia solo en la web.
 
 | Archivo | Dónde sale |
 | --- | --- |
-| `hero.mp4`, `hero-hd.mp4` y `hero.jpg` | Vídeo de la portada (versión ligera para móvil y versión HD para pantallas grandes) y la imagen que se ve mientras carga. Horizontal y sin sonido. |
+| `hero-hd.mp4` y `hero.jpg` | Vídeo de la portada en ordenador (horizontal, sin sonido) y la imagen que se ve mientras carga. |
+| `hero.mp4` y `hero-m.jpg` | Lo mismo para móvil: vídeo vertical y ligero, y su imagen de carga. |
 | `vclass-frontal.jpg` | Foto grande de la sección "Nuestro vehículo". |
-| `vclass-luces.jpg`, `interior-asientos.jpg`, `vclass-lateral.jpg`, `vclass-puerta.jpg` | Las cuatro fotos pequeñas del vehículo. `vclass-lateral.jpg` sale también en las páginas de destino. |
+| `interior-asientos.jpg`, `vclass-ruta.jpg`, `vclass-noche.jpg`, `vclass-luces.jpg` | Las cuatro fotos pequeñas del vehículo (se ven cuadradas). |
+| `vclass-lateral.jpg` | Foto del vehículo en las páginas de destino. |
 | `aeropuerto.jpg`, `sa-calobra.jpg`, `villa.jpg`, `puerto.jpg` | Las cuatro tarjetas de servicios. |
 | `destino-…jpg` | Una foto por destino (tarjetas y cabecera de cada página). |
 | `tramuntana.jpg` | Fondo del bloque final de la portada (olivar con la Serra de Tramuntana). |
 | `og.jpg` | La imagen que aparece al compartir la web en WhatsApp o en redes. 1200 x 630 px. |
 
-Las fotos del vehículo son de una Mercedes parecida, no de la tuya: conviene cambiarlas por fotos reales en cuanto las tengas.
+Las fotos del vehículo son de una Mercedes Clase V negra, pero no de la tuya: conviene cambiarlas por fotos reales en cuanto las tengas.
+
+El vídeo de la portada está montado a partir de esas mismas fotos (planos con movimiento lento), porque en los bancos gratuitos no hay vídeos de la Clase V. Si grabas un vídeo de tu furgoneta de 10 a 20 segundos, guárdalo como `hero-hd.mp4` (horizontal) y `hero.mp4` (vertical, para móvil) y sustituye también `hero.jpg` y `hero-m.jpg` por una imagen del primer momento del vídeo.
 
 ## El mapa y el texto "Sobre nosotros"
 

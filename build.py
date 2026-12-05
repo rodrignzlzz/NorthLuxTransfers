@@ -405,9 +405,9 @@ def home():
 
 <main id="contenido">
 <section class="hero" id="top">
-  <!-- Vídeo de portada: en móvil se carga media/hero.mp4 (ligero) y en pantallas grandes media/hero-hd.mp4.
-       La imagen media/hero.jpg se ve mientras carga. -->
-  <video id="hv" muted loop playsinline preload="auto" poster="{r}media/hero.jpg" aria-hidden="true"><source src="{r}media/hero.mp4" type="video/mp4" media="(max-width: 860px)"><source src="{r}media/hero-hd.mp4" type="video/mp4"></video>
+  <!-- Vídeo de portada: en móvil se carga media/hero.mp4 (vertical) y en pantallas grandes media/hero-hd.mp4.
+       Mientras carga se ve media/hero.jpg (media/hero-m.jpg en móvil), puesta como fondo en css/site.css. -->
+  <video id="hv" muted loop playsinline preload="auto" aria-hidden="true"><source src="{r}media/hero.mp4" type="video/mp4" media="(max-width: 860px)"><source src="{r}media/hero-hd.mp4" type="video/mp4"></video>
   <div class="cap">
     <h1>{t('hero_h1')}</h1>
     <p>{t('hero_p')}</p>
@@ -450,8 +450,8 @@ def home():
   <div class="wrap">
     <div class="gal">
       <figure><img src="{r}media/interior-asientos.jpg" alt="{e(t('gal1_alt'))}" loading="lazy" decoding="async"><figcaption>{t('gal1')}</figcaption></figure>
-      <figure><img src="{r}media/vclass-lateral.jpg" alt="{e(t('gal2_alt'))}" loading="lazy" decoding="async"><figcaption>{t('gal2')}</figcaption></figure>
-      <figure><img src="{r}media/vclass-puerta.jpg" alt="{e(t('gal3_alt'))}" loading="lazy" decoding="async"><figcaption>{t('gal3')}</figcaption></figure>
+      <figure><img src="{r}media/vclass-ruta.jpg" alt="{e(t('gal2_alt'))}" loading="lazy" decoding="async"><figcaption>{t('gal2')}</figcaption></figure>
+      <figure><img src="{r}media/vclass-noche.jpg" alt="{e(t('gal3_alt'))}" loading="lazy" decoding="async"><figcaption>{t('gal3')}</figcaption></figure>
       <figure><img src="{r}media/vclass-luces.jpg" alt="{e(t('gal4_alt'))}" loading="lazy" decoding="async"><figcaption>{t('gal4')}</figcaption></figure>
     </div>
     <ul class="specs">
