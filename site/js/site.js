@@ -1,12 +1,12 @@
 /* North Luxury Transfers: shared page script.
-   Prices, destinations and phone come from js/data.js, written by build.py. */
+   Prices, destinations, map outline and contact data come from js/data.js, written by build.py. */
 {
 const N=window.NLT,WA=N.wa,D=N.dests,V=N.vehicles;
-const B=document.body,$=id=>document.getElementById(id);
+const B=document.body,$=id=>document.getElementById(id),has=id=>!!$(id);
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-let seed=20261204;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
-const O={pmi:{n:'Aeropuerto PMI',x:374,y:466},port:{n:'Puerto de Palma',x:286,y:458}};
-const eur=n=>n.toLocaleString('es-ES')+'\u00a0€';
+const O={pmi:{n:'Aeropuerto de Palma',s:'Aeropuerto',x:N.o.pmi[0],y:N.o.pmi[1],lx:16,ly:26,a:'start'},
+         port:{n:'Puerto de Palma',s:'Puerto',x:N.o.port[0],y:N.o.port[1],lx:0,ly:32,a:'middle'}};
+const eur=n=>n.toLocaleString('es-ES')+' €';
 const st={from:'pmi',to:B.dataset.dest||'pollenca',pax:2};
 
 /* ---------- hero video ---------- */
@@ -14,9 +14,9 @@ if($('hv')){
  const v=$('hv'),b=$('vt');
  const lab=()=>{b.textContent=v.paused?'Reproducir vídeo':'Pausar vídeo'};
  v.addEventListener('play',lab);v.addEventListener('pause',lab);
- b.addEventListener('click',()=>{v.paused?v.play().catch(()=>{}):v.pause()});
+ let user=false;
+ b.addEventListener('click',()=>{v.paused?v.play().catch(()=>{}):v.pause();user=v.paused});
  b.hidden=false;lab();
- let user=false;b.addEventListener('click',()=>{user=v.paused});
  if(!reduce){
   v.autoplay=true;v.play().catch(()=>{});
   /* fuera de pantalla el vídeo se pausa solo, salvo que la persona lo haya parado */
@@ -24,10 +24,10 @@ if($('hv')){
  }
 }
 
-/* ---------- nav: solid on scroll, mobile menu ---------- */
+/* ---------- header: white once the page scrolls, mobile menu ---------- */
 if($('nav')){
  const nav=$('nav'),bg=$('burger');
- const onS=()=>nav.classList.toggle('s',scrollY>40);
+ const onS=()=>nav.classList.toggle('s',scrollY>24);
  addEventListener('scroll',onS,{passive:true});onS();
  const set=o=>{nav.classList.toggle('open',o);bg.setAttribute('aria-expanded',o);bg.textContent=o?'Cerrar':'Menú'};
  bg.addEventListener('click',()=>set(!nav.classList.contains('open')));
@@ -38,87 +38,71 @@ if($('nav')){
 /* ---------- map ---------- */
 const svg=$('map');let drawMap=()=>{};
 if(svg){
- const coast='M42 433 C90 380 140 330 178 311 L255 278 C275 262 285 250 297 244 C312 220 320 200 331 189 C370 166 400 145 425 133 C500 100 580 70 646 55 L680 42 C720 30 750 14 773 8 C772 18 768 26 760 30 C740 42 722 52 705 62 L680 85 C695 92 708 98 720 100 C735 96 750 90 765 89 C758 102 750 112 740 120 C728 128 716 134 705 140 C708 160 710 175 715 190 L722 222 C760 210 795 202 830 200 C860 202 890 205 918 211 C945 240 975 262 994 289 C985 315 972 338 960 360 C930 400 900 440 875 477 C866 505 858 532 850 560 C834 595 818 630 799 666 C772 696 748 720 720 740 C690 760 664 775 637 788 C610 772 585 756 560 740 C510 715 460 697 416 677 C405 625 395 572 382 522 C365 503 348 485 330 470 L297 444 C280 452 265 460 250 470 C235 487 218 505 204 522 L187 566 C168 550 148 535 130 520 C112 505 94 490 76 477 Z';
- let mtn='';for(let i=0;i<26;i++){const t=i/25,bx=150+t*450+(rnd()-.5)*20,by=470-t*305+(rnd()-.5)*24,h=24+rnd()*34+Math.sin(t*Math.PI)*22,w=h*1.25;mtn+=`<path d="M${bx-w/2} ${by} L${bx} ${by-h} L${bx+w/2} ${by}Z" fill="#e9e9e5"/><path d="M${bx} ${by-h} L${bx+w/2} ${by} L${bx+w*.1} ${by}Z" fill="#000" opacity=".05"/>`}
- let waves='';for(let i=0;i<40;i++){const x=rnd()*1010,y=rnd()*800;waves+=`<path d="M${x} ${y} q8 -6 16 0 t16 0" stroke="#000" stroke-opacity=".06" stroke-width="2" fill="none"/>`}
- svg.innerHTML=`<defs><clipPath id="isl"><path d="${coast}"/></clipPath><linearGradient id="msea" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1d1d21"/><stop offset="1" stop-color="#0b0b0c"/></linearGradient></defs>${waves}<path d="${coast}" fill="#000" opacity=".06" transform="translate(10 14)"/><path d="${coast}" fill="#fff" stroke="#000" stroke-width="1.5" stroke-linejoin="round"/><g clip-path="url(#isl)">${mtn}</g><g id="routes"></g><g id="towns"></g><g id="origin"></g><g id="mvan"><circle r="15" fill="#fff" stroke="#000" stroke-width="2"/><path d="M-8 3 v-6 h10 l5 4 v2 z" fill="#000"/></g>`;
- const curve=(a,b)=>{const mx=(a.x+b.x)/2,my=(a.y+b.y)/2,dx=b.x-a.x,dy=b.y-a.y,k=.18;return `M${a.x} ${a.y} Q${mx-dy*k} ${my+dx*k} ${b.x} ${b.y}`};
+ svg.innerHTML=`<path d="${N.island}" fill="#fff" stroke="#d6d6d1" stroke-width="1.5" stroke-linejoin="round"/><text class="geo" text-anchor="middle" transform="translate(452 258) rotate(-33.5)">SERRA DE TRAMUNTANA</text><g id="routes"></g><g id="towns"></g><g id="origin"></g><g id="mdot"><circle r="9" fill="#000" stroke="#fff" stroke-width="3"/></g>`;
+ const curve=(a,b)=>{const mx=(a.x+b.x)/2,my=(a.y+b.y)/2,dx=b.x-a.x,dy=b.y-a.y,k=.14;return `M${a.x} ${a.y} Q${mx-dy*k} ${my+dx*k} ${b.x} ${b.y}`};
  let anim=0;
  drawMap=()=>{
   const o=O[st.from],dest=D.find(d=>d.id===st.to);
-  $('routes').innerHTML=D.map(d=>d.id===st.to?'':`<path d="${curve(o,d)}" stroke="#000" stroke-opacity=".3" stroke-width="2" stroke-dasharray="2 9" stroke-linecap="round" fill="none"/>`).join('')+`<path id="rt" d="${curve(o,dest)}" stroke="#000" stroke-width="4" stroke-linecap="round" fill="none"/>`;
-  $('towns').innerHTML=D.map(d=>{const on=d.id===st.to;return `<g class="town" data-id="${d.id}" role="button" tabindex="0" aria-label="${d.n}"><circle cx="${d.x}" cy="${d.y}" r="${on?11:7}" fill="${on?'#000':'#fff'}" stroke="#000" stroke-width="3"/><text class="${on?'':'dim'}" x="${d.x+d.lx}" y="${d.y+d.ly}" text-anchor="${d.a}">${d.n}</text></g>`}).join('');
-  const pt=st.from==='pmi'?{lx:16,ly:30,a:'start'}:{lx:0,ly:36,a:'middle'};
-  $('origin').innerHTML=`<rect x="${o.x-11}" y="${o.y-11}" width="22" height="22" rx="5" fill="#000" stroke="#fff" stroke-width="3"/><text class="lab-o" x="${o.x+pt.lx}" y="${o.y+pt.ly}" text-anchor="${pt.a}">${o.n}</text>`;
-  const p=$('rt'),L=p.getTotalLength(),van=$('mvan');
+  $('routes').innerHTML=`<path id="rt" d="${curve(o,dest)}" stroke="#000" stroke-width="3" stroke-linecap="round" fill="none"/>`;
+  $('towns').innerHTML=D.map(d=>{const on=d.id===st.to;return `<g class="town${on?' on':''}" data-id="${d.id}" role="button" tabindex="0" aria-label="${d.n}"${on?' aria-current="true"':''}><circle class="ring" cx="${d.x}" cy="${d.y}" r="${on?16:22}" fill="#000" fill-opacity="${on?.1:0}"/><circle cx="${d.x}" cy="${d.y}" r="${on?7:5}" fill="${on?'#000':'#fff'}" stroke="${on?'#000':'#8d8d88'}" stroke-width="2"/><text class="${on?'':'dim'}" x="${d.x+d.lx}" y="${d.y+d.ly}" text-anchor="${d.a}">${d.n}</text></g>`}).join('');
+  $('origin').innerHTML=`<rect x="${o.x-8}" y="${o.y-8}" width="16" height="16" rx="4" fill="#000" stroke="#fff" stroke-width="2"/><text class="lab-o" x="${o.x+o.lx}" y="${o.y+o.ly}" text-anchor="${o.a}">${o.s}</text>`;
+  if(has('trip'))$('trip').innerHTML=`<b>${o.s} → ${dest.n}</b>`+(st.from==='pmi'?`<span>${dest.m} min</span><span>${dest.km} km</span>`:'');
+  const p=$('rt'),L=p.getTotalLength(),dot=$('mdot');
   cancelAnimationFrame(anim);
-  if(reduce){const e=p.getPointAtLength(L);van.setAttribute('transform',`translate(${e.x} ${e.y})`);return}
+  if(reduce){const e=p.getPointAtLength(L);dot.setAttribute('transform',`translate(${e.x} ${e.y})`);return}
   p.style.strokeDasharray=L;p.style.strokeDashoffset=L;
-  const t0=performance.now(),dur=Math.min(2200,700+L*2.2);
-  const step=t=>{let k=Math.min(1,(t-t0)/dur);k=k<.5?2*k*k:1-(-2*k+2)**2/2;p.style.strokeDashoffset=L*(1-k);const e=p.getPointAtLength(L*k);van.setAttribute('transform',`translate(${e.x} ${e.y})`);if(k<1)anim=requestAnimationFrame(step)};
+  const t0=performance.now(),dur=Math.min(1400,500+L*1.6);
+  const step=t=>{let k=Math.min(1,(t-t0)/dur);k=1-(1-k)**3;p.style.strokeDashoffset=L*(1-k);const e=p.getPointAtLength(L*k);dot.setAttribute('transform',`translate(${e.x} ${e.y})`);if(k<1)anim=requestAnimationFrame(step)};
   anim=requestAnimationFrame(step);
  };
- const fit=()=>{const r=svg.getBoundingClientRect();if(!r.width)return;const sc=Math.min(r.width/1010,r.height/800);svg.style.setProperty('--fs',(14/sc).toFixed(1)+'px');svg.classList.toggle('wide',sc>.5)};
- const roMap=new ResizeObserver(fit);roMap.observe(svg);fit();
+ const fit=()=>{const r=svg.getBoundingClientRect();if(!r.width)return;const sc=r.width/1010;svg.style.setProperty('--fs',(13/sc).toFixed(1)+'px');svg.classList.toggle('wide',sc>.42)};
+ new ResizeObserver(fit).observe(svg);fit();
  $('towns').addEventListener('click',e=>{const g=e.target.closest('.town');if(g)pick(g.dataset.id)});
  $('towns').addEventListener('keydown',e=>{const g=e.target.closest('.town');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pick(g.dataset.id)}});
 }
 
-/* ---------- quote + WhatsApp request ---------- */
-const has=id=>!!$(id);
+/* ---------- price + booking by WhatsApp or email ---------- */
 const MAXP=Math.max(...V.map(v=>v.pax));
 const vehIdx=n=>{const i=V.findIndex(v=>v.pax>=n);return i<0?V.length-1:i};
 function quote(){
  const d=D.find(x=>x.id===st.to),vi=vehIdx(st.pax),base=d.p[V[vi].pi];
- const hr=parseInt(((has('time')&&$('time').value)||'12').split(':')[0],10),night=hr>=22||hr<6;
- const one=base+(night?N.night:0),ret=has('ret')&&$('ret').checked,total=ret?Math.round(one*2*(1-N.returnDiscount)):one;
- if(has('price')){
-  $('price').textContent=eur(total);
-  $('tsub').textContent=ret?'Precio total, ida y vuelta':'Precio total, ida';
-  $('veh').innerHTML=`<b>${V[vi].n}</b>${d.m} min · hasta ${V[vi].pax} pers.`;
-  $('extra').textContent=(night?`Incluye suplemento nocturno de ${N.night}\u00a0€. `:'')+'Equipaje, peajes y 60 min de espera incluidos.';
- }
- if(has('mfrom'))$('mfrom').innerHTML=`${d.n}: <b>${eur(base)}</b> en ${V[vi].n} · ${d.m} min desde el aeropuerto · <a href="${d.slug}">ver trayecto</a>`;
- return {d,vi,total,ret};
+ const hr=parseInt(($('time').value||'12').split(':')[0],10),night=hr>=22||hr<6;
+ const one=base+(night?N.night:0),ret=$('ret').checked,total=ret?Math.round(one*2*(1-N.returnDiscount)):one;
+ $('price').textContent=eur(total);
+ $('tsub').textContent=ret?'Precio total, ida y vuelta':'Precio total, solo ida';
+ $('veh').innerHTML=`<b>${V[vi].n}</b>Hasta ${V[vi].pax} pasajeros`;
+ $('extra').textContent=(night?`Incluye suplemento nocturno de ${N.night} €. `:'')+'Equipaje, peajes y 60 min de espera incluidos.';
+ return {d,total,ret};
 }
 function msg(){
- const q=quote(),date=$('date').value,fl=$('flight').value.trim().toUpperCase(),nm=$('name').value.trim(),nt=$('notes').value.trim();
- const [y,m,dd]=(date||'--').split('-');
- return ['Hola, quiero solicitar un traslado con North Luxury Transfers:','',`Recogida: ${O[st.from].n}`,`Destino: ${q.d.n}`,date?`Fecha: ${new Date(+y,m-1,+dd).toLocaleDateString('es-ES',{day:'2-digit',month:'2-digit',year:'numeric'})}`:'Fecha: por confirmar',`Hora de llegada: ${$('time').value}`,`Pasajeros: ${st.pax} (${V[q.vi].n})`,fl?`Vuelo: ${fl}`:'',nm?`Nombre para el cartel: ${nm}`:'',q.ret?'Con vuelta al aeropuerto':'',nt?`Comentarios: ${nt}`:'',`Precio indicado en la web: ${eur(q.total)}`].filter((l,i)=>l||i===1).join('\n');
+ const q=quote(),date=$('date').value,[y,m,dd]=(date||'--').split('-');
+ const when=date?new Date(+y,m-1,+dd).toLocaleDateString('es-ES',{day:'2-digit',month:'2-digit',year:'numeric'}):'por confirmar';
+ return ['Hola, quiero reservar un traslado con North Luxury Transfers:','',`Recogida: ${O[st.from].n}`,`Destino: ${q.d.n}`,`Fecha: ${when}`,`Hora de llegada: ${$('time').value||'por confirmar'}`,`Pasajeros: ${st.pax}`,q.ret?'Ida y vuelta':'Solo ida',`Precio indicado en la web: ${eur(q.total)}`].join('\n');
 }
-const refreshSend=()=>{if(has('send'))$('send').href=`https://wa.me/${WA}?text=${encodeURIComponent(msg())}`};
+const refreshSend=()=>{
+ const t=msg(),d=D.find(x=>x.id===st.to);
+ $('send').href=`https://wa.me/${WA}?text=${encodeURIComponent(t)}`;
+ $('mail').href=`mailto:${N.email}?subject=${encodeURIComponent(`Reserva de traslado: ${O[st.from].n} a ${d.n}`)}&body=${encodeURIComponent(t)}`;
+};
 function update(redraw){
- if(has('pax'))$('pax').textContent=st.pax;
- if(has('to'))$('to').value=st.to;
- if(has('mto'))$('mto').value=st.to;
- if(has('mpax'))$('mpax').value=String(st.pax);
- quote();if(redraw)drawMap();refreshSend();
+ $('pax').textContent=st.pax;$('to').value=st.to;
+ if(redraw)drawMap();
+ refreshSend();
 }
 function pick(id){st.to=id;update(true)}
 const goBook=()=>$('reserva').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});
 
 if(has('reserva')){
- const opts=D.map(d=>`<option value="${d.id}">${d.n}</option>`).join('');
- $('to').innerHTML=opts;if(has('mto'))$('mto').innerHTML=opts;
- if(has('mpax'))$('mpax').innerHTML=Array.from({length:MAXP},(_,i)=>`<option value="${i+1}">${i+1} ${i?'personas':'persona'}</option>`).join('');
+ $('to').innerHTML=D.map(d=>`<option value="${d.id}">${d.n}</option>`).join('');
  const ymd=x=>`${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,'0')}-${String(x.getDate()).padStart(2,'0')}`;
  const tm=new Date();tm.setDate(tm.getDate()+1);
- ['date','mdate'].filter(has).forEach(id=>{$(id).value=ymd(tm);$(id).min=ymd(new Date())});
+ $('date').value=ymd(tm);$('date').min=ymd(new Date());
  $('to').addEventListener('change',e=>pick(e.target.value));
  $('from').addEventListener('change',e=>{st.from=e.target.value;update(true)});
  $('pm').addEventListener('click',()=>{st.pax=Math.max(1,st.pax-1);update()});
  $('pp').addEventListener('click',()=>{st.pax=Math.min(MAXP,st.pax+1);update()});
- ['time','ret'].forEach(id=>$(id).addEventListener('input',()=>update()));
- ['flight','name','notes','date'].forEach(id=>$(id).addEventListener('input',refreshSend));
+ ['time','ret','date'].forEach(id=>$(id).addEventListener('input',()=>update()));
  $('reserva').addEventListener('submit',e=>e.preventDefault());
- $('copy').addEventListener('click',async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(msg());b.textContent=`Mensaje copiado. Pégalo en WhatsApp al ${N.phoneLabel}`}catch(_){b.textContent=`No se pudo copiar. Escríbenos al ${N.phoneLabel}`}});
- if(has('mini')){
-  $('mto').addEventListener('change',e=>pick(e.target.value));
-  $('mpax').addEventListener('change',e=>{st.pax=+e.target.value;update()});
-  $('mdate').addEventListener('change',e=>{$('date').value=e.target.value;refreshSend()});
-  $('date').addEventListener('change',e=>{$('mdate').value=e.target.value});
-  $('mini').addEventListener('submit',e=>{e.preventDefault();goBook()});
- }
  document.querySelectorAll('[data-pick]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();st.pax=+b.dataset.pax||st.pax;update();goBook()}));
  update(true);
 }

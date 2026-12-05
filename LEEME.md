@@ -39,10 +39,15 @@ Están en `site/media/`. Ahora son fotos y un vídeo de bancos de imágenes grat
 | `vclass-luces.jpg`, `interior-asientos.jpg`, `vclass-lateral.jpg`, `vclass-puerta.jpg` | Las cuatro fotos pequeñas del vehículo. `vclass-lateral.jpg` sale también en las páginas de destino. |
 | `aeropuerto.jpg`, `sa-calobra.jpg`, `villa.jpg`, `puerto.jpg` | Las cuatro tarjetas de servicios. |
 | `destino-…jpg` | Una foto por destino (tarjetas y cabecera de cada página). |
-| `carretera-formentor.jpg` | Fondo del bloque final "Reserva tu traslado". |
+| `tramuntana.jpg` | Fondo del bloque final de la portada (olivar con la Serra de Tramuntana). |
 | `og.jpg` | La imagen que aparece al compartir la web en WhatsApp o en redes. 1200 x 630 px. |
 
 Las fotos del vehículo son de una Mercedes parecida, no de la tuya: conviene cambiarlas por fotos reales en cuanto las tengas.
+
+## El mapa y el texto "Sobre nosotros"
+
+- El contorno de Mallorca y la posición de cada pueblo están en `mapa.json`. El contorno viene de OpenStreetMap, por eso debajo del mapa aparece el crédito "Mapa: © OpenStreetMap": hay que mantenerlo.
+- El texto de la sección "Sobre nosotros" de la portada es un borrador neutro. Cámbialo por vuestra historia real en `build.py` (busca `id="nosotros"`).
 
 ## Cómo se publica (GitHub Pages)
 
