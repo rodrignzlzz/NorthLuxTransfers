@@ -4,7 +4,7 @@
 Uso:  python build.py
 Cambia los datos de abajo (teléfono, dominio, precios, textos) y vuelve a ejecutarlo.
 """
-import json, html, datetime, pathlib
+import json, html, datetime, pathlib, re
 
 # ------------------------------------------------------------------ AJUSTES
 DOMAIN = "https://www.northluxtransfers.com"      # sin barra final
@@ -91,7 +91,7 @@ HOME_CARDS = ["formentor","pollenca","alcudia","soller","palma","calador"]
 
 OUT = pathlib.Path(__file__).parent / "site"
 e = html.escape
-eur = lambda n: f"{n:,}".replace(",", ".") + " €"
+eur = lambda n: f"{n:,}".replace(",", ".") + "\u00a0€"
 byid = {d["id"]: d for d in DESTS}
 for d in DESTS:
     d["file"] = d["slug"] + ".html"
@@ -129,17 +129,17 @@ def head(title, desc, url, ld, og_title=None):
 <link rel="icon" href="media/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500&family=Hanken+Grotesk:wght@300..600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500&family=Hanken+Grotesk:wght@300..600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/site.css">
 {lds}
 </head>"""
 
-LOGO = '<b>NORTH LUXURY</b><small>Transfers · Mallorca</small>'
+LOGO = '<b translate="no">NORTH LUXURY</b><small>Transfers · Mallorca</small>'
+WA_MSG = "Hola, quiero reservar un traslado en Mallorca."  # mensaje que aparece ya escrito al pulsar los botones de WhatsApp
 
 def nav(home):
     pre = "" if home else "index.html"
     return f"""<header class="top" id="nav">
-  <a class="logo" href="index.html" aria-label="North Luxury Transfers, inicio">{LOGO}</a>
   <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="menu">Menú</button>
   <nav aria-label="Principal">
     <ul id="menu">
@@ -147,10 +147,13 @@ def nav(home):
       <li><a href="{pre}#servicios">Servicios</a></li>
       <li><a href="{pre}#destinos">Destinos</a></li>
       <li><a href="#faq">Preguntas</a></li>
-      <li><a href="{wa()}">WhatsApp</a></li>
-      <li><a href="#reserva">Reservar</a></li>
     </ul>
   </nav>
+  <a class="logo" href="index.html" aria-label="North Luxury Transfers, inicio">{LOGO}</a>
+  <div class="acts">
+    <a class="btn o sm" href="{wa(WA_MSG)}" target="_blank" rel="noopener">{WA_ICON}WhatsApp</a>
+    <a class="btn sm" href="#reserva">Reservar</a>
+  </div>
 </header>"""
 
 def booking(title, lead):
@@ -164,28 +167,28 @@ def booking(title, lead):
       <div class="fig"><svg id="map" class="map" viewBox="0 0 1010 800" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Mapa de Mallorca con la ruta al destino elegido"></svg></div>
       <form class="quote" id="reserva" novalidate>
         <div class="row">
-          <div class="f"><label for="from">Recogida</label><select id="from"><option value="pmi">Aeropuerto de Palma (PMI)</option><option value="port">Puerto de Palma (cruceros)</option></select></div>
-          <div class="f"><label for="to">Destino</label><select id="to"></select></div>
+          <div class="f"><label for="from">Recogida</label><select id="from" name="from"><option value="pmi">Aeropuerto de Palma (PMI)</option><option value="port">Puerto de Palma (cruceros)</option></select></div>
+          <div class="f"><label for="to">Destino</label><select id="to" name="to"></select></div>
         </div>
         <div class="row">
-          <div class="f"><label for="date">Fecha</label><input id="date" type="date" required></div>
-          <div class="f"><label for="time">Hora de llegada</label><input id="time" type="time" value="14:30" required></div>
+          <div class="f"><label for="date">Fecha</label><input id="date" name="date" type="date" required></div>
+          <div class="f"><label for="time">Hora de llegada</label><input id="time" name="time" type="time" value="14:30" required></div>
         </div>
         <div class="row">
           <div class="f"><label id="paxl">Pasajeros</label>
             <div class="step" role="group" aria-labelledby="paxl"><button type="button" id="pm" aria-label="Quitar pasajero">−</button><output id="pax" aria-live="polite">2</output><button type="button" id="pp" aria-label="Añadir pasajero">+</button></div></div>
-          <div class="f"><label for="flight">Nº de vuelo (opcional)</label><input id="flight" placeholder="Ej. VY3902" autocomplete="off"></div>
+          <div class="f"><label for="flight">Nº de vuelo (opcional)</label><input id="flight" name="flight" placeholder="Ej. VY3902…" autocomplete="off" autocapitalize="characters" spellcheck="false"></div>
         </div>
-        <div class="row"><div class="f"><label for="name">Nombre para el cartel</label><input id="name" placeholder="Nombre y apellido" autocomplete="name"></div></div>
-        <div class="f"><label for="notes">Comentarios (sillas infantiles, golf, bicis)</label><textarea id="notes" rows="2" placeholder="Ej. una silla para un niño de 3 años"></textarea></div>
-        <label class="chk"><input type="checkbox" id="ret"> Añadir vuelta al aeropuerto ({int(RETURN_DISCOUNT*100)} % de descuento)</label>
+        <div class="row"><div class="f"><label for="name">Nombre para el cartel</label><input id="name" name="name" placeholder="Nombre y apellido…" autocomplete="name"></div></div>
+        <div class="f"><label for="notes">Comentarios (sillas infantiles, golf, bicis)</label><textarea id="notes" name="notes" rows="2" placeholder="Ej. una silla para un niño de 3 años…"></textarea></div>
+        <label class="chk"><input type="checkbox" id="ret" name="ret"> Añadir vuelta al aeropuerto ({int(RETURN_DISCOUNT*100)} % de descuento)</label>
         <div class="total">
-          <div><small id="tsub">Precio total, ida</small><div class="price" id="price">—</div></div>
+          <div><small id="tsub">Precio total, ida</small><div class="price" id="price" aria-live="polite">—</div></div>
           <div class="veh" id="veh"></div>
         </div>
         <a class="btn send" id="send" href="{wa()}" target="_blank" rel="noopener">{WA_ICON}Enviar solicitud por WhatsApp</a>
         <p class="note">Se abrirá WhatsApp con tu solicitud ya escrita. Pulsa enviar y te confirmamos la reserva por ese chat. <span id="extra"></span></p>
-        <button type="button" class="linkbtn" id="copy">¿No se abre WhatsApp? Copiar el mensaje</button>
+        <button type="button" class="linkbtn" id="copy" aria-live="polite">¿No se abre WhatsApp? Copiar el mensaje</button>
       </form>
     </div>
   </div>
@@ -232,7 +235,7 @@ def cta(title):
   <div class="cap">
     <h2>{e(title)}</h2>
     <p>Envía tu solicitud y te confirmamos por WhatsApp en minutos.</p>
-    <a class="lnk" href="#reserva">Reservar traslado</a><a class="lnk" href="{wa()}">{PHONE_LABEL}</a>
+    <div class="acts"><a class="btn w" href="#reserva">Reservar ahora</a><a class="btn ow" href="{wa(WA_MSG)}" target="_blank" rel="noopener">{WA_ICON}WhatsApp</a></div>
   </div>
 </section>"""
 
@@ -252,10 +255,13 @@ def footer():
   </div>
   <div class="legal"><span>© {datetime.date.today().year} North Luxury Transfers · {LICENCIA}</span><span>Teléfono, email, licencia y precios son de ejemplo.</span></div>
 </footer>
-<a class="fab" href="{wa('Hola, quiero información sobre un traslado en Mallorca.')}" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">{WA_ICON}</a>"""
+<div class="dock">
+  <a class="btn o" href="{wa(WA_MSG)}" target="_blank" rel="noopener">{WA_ICON}WhatsApp</a>
+  <a class="btn" href="#reserva">Reservar</a>
+</div>"""
 
 def body_open(dest):
-    return f'<body data-dest="{dest}">'
+    return f'<body data-dest="{dest}">\n<a class="skip" href="#contenido">Saltar al contenido</a>'
 
 def scripts():
     return '<script src="js/data.js"></script>\n<script src="js/site.js"></script>\n</body>\n</html>\n'
@@ -315,22 +321,24 @@ def home():
 {body_open('pollenca')}
 {nav(True)}
 
-<main>
+<main id="contenido">
 <section class="panel hero" id="top">
   <!-- Vídeo de portada: media/hero.mp4. La imagen media/hero.jpg se ve mientras carga. -->
-  <video id="hv" muted loop playsinline preload="auto" poster="media/hero.jpg" aria-hidden="true"><source src="media/hero.mp4" type="video/mp4"></video>
+  <!-- En móvil se carga hero.mp4 (ligero); en pantallas grandes, hero-hd.mp4. -->
+  <video id="hv" muted loop playsinline preload="auto" poster="media/hero.jpg" aria-hidden="true"><source src="media/hero.mp4" type="video/mp4" media="(max-width: 860px)"><source src="media/hero-hd.mp4" type="video/mp4"></video>
+  <button class="vtoggle" id="vt" type="button" hidden>Pausar vídeo</button>
   <div class="cap">
     <h1>Tu chófer privado en Mallorca</h1>
-    <p>Traslados en Mercedes Clase V desde el aeropuerto de Palma a cualquier punto de la isla.</p>
-    <a class="lnk" href="#reserva">Reservar traslado</a>
+    <p>Traslados en Mercedes Clase V desde el aeropuerto de Palma a cualquier punto de la isla. Precio cerrado.</p>
+    <div class="acts"><a class="btn w" href="#reserva">Reservar ahora</a><a class="btn ow" href="{wa(WA_MSG)}" target="_blank" rel="noopener">{WA_ICON}WhatsApp</a></div>
   </div>
 </section>
 
 <div class="bar">
   <form id="mini">
-    <div><label for="mto">¿A dónde vas?</label><select id="mto"></select></div>
-    <div><label for="mdate">Fecha de llegada</label><input id="mdate" type="date"></div>
-    <div><label for="mpax">Pasajeros</label><select id="mpax"></select></div>
+    <div><label for="mto">¿A dónde vas?</label><select id="mto" name="mto"></select></div>
+    <div><label for="mdate">Fecha de llegada</label><input id="mdate" name="mdate" type="date"></div>
+    <div><label for="mpax">Pasajeros</label><select id="mpax" name="mpax"></select></div>
     <button class="btn" type="submit">Ver precio</button>
     <p class="from" id="mfrom"></p>
   </form>
@@ -436,14 +444,14 @@ def dest_page(d):
 {body_open(d['id'])}
 {nav(False)}
 
-<main>
+<main id="contenido">
 <ol class="crumbs"><li><a href="index.html">Inicio</a></li><li><a href="index.html#destinos">Traslados</a></li><li aria-current="page">{e(d['n'])}</li></ol>
-<section class="panel hero" id="top">
+<section class="panel hero dest" id="top">
   <img src="{d['img']}" alt="{e(d['n'])}, Mallorca" decoding="async" fetchpriority="high">
   <div class="cap">
     <h1>Traslado privado del aeropuerto de Palma a {e(d['n'])}</h1>
     <p>Unos {d['m']} minutos en Mercedes Clase V con chófer, desde {eur(d['lo'])} por vehículo.</p>
-    <a class="lnk" href="#reserva">Reservar por WhatsApp</a>
+    <div class="acts"><a class="btn w" href="#reserva">Reservar ahora</a><a class="btn ow" href="{wa('Hola, quiero reservar un traslado del aeropuerto de Palma a ' + d['n'] + '.')}" target="_blank" rel="noopener">{WA_ICON}WhatsApp</a></div>
   </div>
 </section>
 
@@ -516,9 +524,27 @@ def page404():
 FAVICON = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="#000"/><path d="M22 44V20l20 24V20" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="square" stroke-linejoin="miter"/></svg>\n'
 
 # ------------------------------------------------------------------ ESCRIBIR
+def jpeg_size(path):
+    """Ancho y alto de un JPEG leyendo su cabecera (sin dependencias)."""
+    b = path.read_bytes(); i = 2
+    while i < len(b):
+        if b[i] != 0xFF: i += 1; continue
+        m = b[i + 1]
+        if 0xC0 <= m <= 0xCF and m not in (0xC4, 0xC8, 0xCC):
+            return int.from_bytes(b[i + 7:i + 9], "big"), int.from_bytes(b[i + 5:i + 7], "big")
+        i += 2 + int.from_bytes(b[i + 2:i + 4], "big")
+    return None
+
+def sized(m):
+    """Añade width y height a cada <img> para que la página no salte al cargar las fotos."""
+    s = jpeg_size(OUT / m.group(1))
+    return m.group(0) if not s else f'<img src="{m.group(1)}" width="{s[0]}" height="{s[1]}"'
+
 def write(rel, text):
     f = OUT / rel
     f.parent.mkdir(parents=True, exist_ok=True)
+    if rel.endswith(".html"):
+        text = re.sub(r'<img src="(media/[^"]+\.jpg)"', sized, text)
     f.write_text(text, encoding="utf-8")
 
 data = {"wa": PHONE_WA, "phoneLabel": PHONE_LABEL, "night": NIGHT, "returnDiscount": RETURN_DISCOUNT,

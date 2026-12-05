@@ -34,7 +34,7 @@ Están en `site/media/`. Ahora son fotos y un vídeo de bancos de imágenes grat
 
 | Archivo | Dónde sale |
 | --- | --- |
-| `hero.mp4` y `hero.jpg` | Vídeo de la portada y la imagen que se ve mientras carga. Horizontal, sin sonido, menos de 8 MB. |
+| `hero.mp4`, `hero-hd.mp4` y `hero.jpg` | Vídeo de la portada (versión ligera para móvil y versión HD para pantallas grandes) y la imagen que se ve mientras carga. Horizontal y sin sonido. |
 | `vclass-frontal.jpg` | Foto grande de la sección "Nuestro vehículo". |
 | `vclass-luces.jpg`, `interior-asientos.jpg`, `vclass-lateral.jpg`, `vclass-puerta.jpg` | Las cuatro fotos pequeñas del vehículo. `vclass-lateral.jpg` sale también en las páginas de destino. |
 | `aeropuerto.jpg`, `sa-calobra.jpg`, `villa.jpg`, `puerto.jpg` | Las cuatro tarjetas de servicios. |

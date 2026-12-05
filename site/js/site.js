@@ -6,11 +6,23 @@ const B=document.body,$=id=>document.getElementById(id);
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let seed=20261204;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
 const O={pmi:{n:'Aeropuerto PMI',x:374,y:466},port:{n:'Puerto de Palma',x:286,y:458}};
-const eur=n=>n.toLocaleString('es-ES')+' €';
+const eur=n=>n.toLocaleString('es-ES')+'\u00a0€';
 const st={from:'pmi',to:B.dataset.dest||'pollenca',pax:2};
 
 /* ---------- hero video ---------- */
-if($('hv')&&!reduce){const v=$('hv');v.autoplay=true;v.play().catch(()=>{})}
+if($('hv')){
+ const v=$('hv'),b=$('vt');
+ const lab=()=>{b.textContent=v.paused?'Reproducir vídeo':'Pausar vídeo'};
+ v.addEventListener('play',lab);v.addEventListener('pause',lab);
+ b.addEventListener('click',()=>{v.paused?v.play().catch(()=>{}):v.pause()});
+ b.hidden=false;lab();
+ let user=false;b.addEventListener('click',()=>{user=v.paused});
+ if(!reduce){
+  v.autoplay=true;v.play().catch(()=>{});
+  /* fuera de pantalla el vídeo se pausa solo, salvo que la persona lo haya parado */
+  if('IntersectionObserver' in window)new IntersectionObserver(es=>es.forEach(en=>{if(user)return;en.isIntersecting?v.play().catch(()=>{}):v.pause()}),{threshold:.05}).observe(v);
+ }
+}
 
 /* ---------- nav: solid on scroll, mobile menu ---------- */
 if($('nav')){
@@ -21,18 +33,6 @@ if($('nav')){
  bg.addEventListener('click',()=>set(!nav.classList.contains('open')));
  $('menu').addEventListener('click',e=>{if(e.target.closest('a'))set(false)});
  addEventListener('keydown',e=>{if(e.key==='Escape')set(false)});
-}
-
-/* ---------- reveal on scroll and counters ---------- */
-{
- const rv=[...document.querySelectorAll('.rv')],cn=[...document.querySelectorAll('[data-count]')];
- if(reduce||!('IntersectionObserver' in window)){rv.forEach(x=>x.classList.add('in'))}
- else{
-  const io=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;const t=en.target;io.unobserve(t);
-   if(t.dataset.count){const n=+t.dataset.count,t0=performance.now();const f=now=>{const k=Math.min(1,(now-t0)/900);t.textContent=Math.round(n*(1-(1-k)**3));if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
-   else{const sib=[...t.parentElement.children].filter(c=>c.classList.contains('rv'));t.style.transitionDelay=Math.min(sib.indexOf(t),5)*70+'ms';t.classList.add('in')}}),{threshold:.15});
-  rv.forEach(x=>io.observe(x));cn.forEach(x=>io.observe(x));
- }
 }
 
 /* ---------- map ---------- */
@@ -76,7 +76,7 @@ function quote(){
   $('price').textContent=eur(total);
   $('tsub').textContent=ret?'Precio total, ida y vuelta':'Precio total, ida';
   $('veh').innerHTML=`<b>${V[vi].n}</b>${d.m} min · hasta ${V[vi].pax} pers.`;
-  $('extra').textContent=(night?`Incluye suplemento nocturno de ${N.night} €. `:'')+'Equipaje, peajes y 60 min de espera incluidos.';
+  $('extra').textContent=(night?`Incluye suplemento nocturno de ${N.night}\u00a0€. `:'')+'Equipaje, peajes y 60 min de espera incluidos.';
  }
  if(has('mfrom'))$('mfrom').innerHTML=`${d.n}: <b>${eur(base)}</b> en ${V[vi].n} · ${d.m} min desde el aeropuerto · <a href="${d.slug}">ver trayecto</a>`;
  return {d,vi,total,ret};
@@ -84,7 +84,7 @@ function quote(){
 function msg(){
  const q=quote(),date=$('date').value,fl=$('flight').value.trim().toUpperCase(),nm=$('name').value.trim(),nt=$('notes').value.trim();
  const [y,m,dd]=(date||'--').split('-');
- return ['Hola, quiero solicitar un traslado con North Luxury Transfers:','',`Recogida: ${O[st.from].n}`,`Destino: ${q.d.n}`,`Fecha: ${dd}/${m}/${y}`,`Hora de llegada: ${$('time').value}`,`Pasajeros: ${st.pax} (${V[q.vi].n})`,fl?`Vuelo: ${fl}`:'',nm?`Nombre para el cartel: ${nm}`:'',q.ret?'Con vuelta al aeropuerto':'',nt?`Comentarios: ${nt}`:'',`Precio indicado en la web: ${eur(q.total)}`].filter((l,i)=>l||i===1).join('\n');
+ return ['Hola, quiero solicitar un traslado con North Luxury Transfers:','',`Recogida: ${O[st.from].n}`,`Destino: ${q.d.n}`,date?`Fecha: ${new Date(+y,m-1,+dd).toLocaleDateString('es-ES',{day:'2-digit',month:'2-digit',year:'numeric'})}`:'Fecha: por confirmar',`Hora de llegada: ${$('time').value}`,`Pasajeros: ${st.pax} (${V[q.vi].n})`,fl?`Vuelo: ${fl}`:'',nm?`Nombre para el cartel: ${nm}`:'',q.ret?'Con vuelta al aeropuerto':'',nt?`Comentarios: ${nt}`:'',`Precio indicado en la web: ${eur(q.total)}`].filter((l,i)=>l||i===1).join('\n');
 }
 const refreshSend=()=>{if(has('send'))$('send').href=`https://wa.me/${WA}?text=${encodeURIComponent(msg())}`};
 function update(redraw){
