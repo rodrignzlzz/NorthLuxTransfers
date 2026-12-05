@@ -5,6 +5,7 @@ La web lista para subir está en la carpeta **`site/`**. Es una web estática: n
 ## Qué contiene
 
 - `index.html`: la portada.
+- `en/` y `de/`: la misma web en inglés y en alemán. Se cambia de idioma con las banderas de arriba.
 - 12 páginas de destino, una por trayecto (por ejemplo `traslado-aeropuerto-palma-pollenca.html`). Cada una tiene su propio título, descripción para Google, precios, texto, preguntas frecuentes y datos estructurados.
 - `sitemap.xml` y `robots.txt` para Google.
 - `404.html`: la página de "no encontrada".
@@ -16,9 +17,11 @@ La web lista para subir está en la carpeta **`site/`**. Es una web estática: n
 Abre `build.py` y cambia las líneas de **AJUSTES** del principio:
 
 - `DOMAIN`: tu dominio, por ejemplo `https://www.northluxtransfers.com`.
-- `PHONE_WA` y `PHONE_LABEL`: tu número de WhatsApp.
+- `PHONE_WA` y `PHONE_LABEL`: tu número de WhatsApp (ya es el real).
 - `EMAIL` y `LICENCIA`.
-- Los precios (`p`), los minutos (`m`) y los textos de cada destino, en la lista `DESTS`.
+- Los precios (`p`), los minutos (`m`) y los textos en español de cada destino, en la lista `DESTS`.
+
+Los demás textos de la web están en **`textos.py`**, cada frase en español, inglés y alemán, una al lado de otra. Si cambias una frase en español, cambia también su traducción. Las traducciones de los textos de cada destino están al final de ese archivo (`DEST_TR`).
 
 Después ejecuta en una terminal, dentro de esta carpeta:
 
@@ -47,7 +50,7 @@ Las fotos del vehículo son de una Mercedes parecida, no de la tuya: conviene ca
 ## El mapa y el texto "Sobre nosotros"
 
 - El contorno de Mallorca y la posición de cada pueblo están en `mapa.json`. El contorno viene de OpenStreetMap, por eso debajo del mapa aparece el crédito "Mapa: © OpenStreetMap": hay que mantenerlo.
-- El texto de la sección "Sobre nosotros" de la portada es un borrador neutro. Cámbialo por vuestra historia real en `build.py` (busca `id="nosotros"`).
+- El texto de la sección "Sobre nosotros" de la portada es un borrador neutro. Cámbialo por vuestra historia real en `textos.py` (busca `us_lead`), en los tres idiomas.
 
 ## Cómo se publica (GitHub Pages)
 

@@ -1,18 +1,23 @@
 /* North Luxury Transfers: shared page script.
-   Prices, destinations, map outline and contact data come from js/data.js, written by build.py. */
+   Prices, destinations, map outline and contact data come from js/data.js; the texts in the page's
+   language come from js/lang-xx.js. Both are written by build.py. */
 {
-const N=window.NLT,WA=N.wa,D=N.dests,V=N.vehicles;
+const N=window.NLT,LG=window.NLT_L,T=LG.t,WA=N.wa,D=N.dests,V=N.vehicles;
+/* nombres en el idioma de la página y textos con huecos {…} */
+D.forEach(d=>{d.n=LG.n[d.id]||d.n});V.forEach((v,i)=>{v.n=LG.v[i]||v.n});
+const fill=(s,o)=>s.replace(/\{(\w+)\}/g,(m,k)=>o[k]);
 const B=document.body,$=id=>document.getElementById(id),has=id=>!!$(id);
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const O={pmi:{n:'Aeropuerto de Palma',s:'Aeropuerto',x:N.o.pmi[0],y:N.o.pmi[1],lx:16,ly:26,a:'start'},
-         port:{n:'Puerto de Palma',s:'Puerto',x:N.o.port[0],y:N.o.port[1],lx:0,ly:32,a:'middle'}};
-const eur=n=>n.toLocaleString('es-ES')+' €';
+const O={pmi:{n:T.o_pmi,s:T.o_pmi_s,x:N.o.pmi[0],y:N.o.pmi[1],lx:16,ly:26,a:'start'},
+         port:{n:T.o_port,s:T.o_port_s,x:N.o.port[0],y:N.o.port[1],lx:0,ly:32,a:'middle'}};
+const nf=new Intl.NumberFormat(LG.locale,{style:'currency',currency:'EUR',maximumFractionDigits:0});
+const eur=n=>nf.format(n);
 const st={from:'pmi',to:B.dataset.dest||'pollenca',pax:2};
 
 /* ---------- hero video ---------- */
 if($('hv')){
  const v=$('hv'),b=$('vt');
- const lab=()=>{b.textContent=v.paused?'Reproducir vídeo':'Pausar vídeo'};
+ const lab=()=>{b.textContent=v.paused?T.play:T.pause};
  v.addEventListener('play',lab);v.addEventListener('pause',lab);
  let user=false;
  b.addEventListener('click',()=>{v.paused?v.play().catch(()=>{}):v.pause();user=v.paused});
@@ -29,7 +34,7 @@ if($('nav')){
  const nav=$('nav'),bg=$('burger');
  const onS=()=>nav.classList.toggle('s',scrollY>24);
  addEventListener('scroll',onS,{passive:true});onS();
- const set=o=>{nav.classList.toggle('open',o);bg.setAttribute('aria-expanded',o);bg.textContent=o?'Cerrar':'Menú'};
+ const set=o=>{nav.classList.toggle('open',o);bg.setAttribute('aria-expanded',o);bg.textContent=o?T.close:T.menu};
  bg.addEventListener('click',()=>set(!nav.classList.contains('open')));
  $('menu').addEventListener('click',e=>{if(e.target.closest('a'))set(false)});
  addEventListener('keydown',e=>{if(e.key==='Escape')set(false)});
@@ -69,20 +74,20 @@ function quote(){
  const hr=parseInt(($('time').value||'12').split(':')[0],10),night=hr>=22||hr<6;
  const one=base+(night?N.night:0),ret=$('ret').checked,total=ret?Math.round(one*2*(1-N.returnDiscount)):one;
  $('price').textContent=eur(total);
- $('tsub').textContent=ret?'Precio total, ida y vuelta':'Precio total, solo ida';
- $('veh').innerHTML=`<b>${V[vi].n}</b>Hasta ${V[vi].pax} pasajeros`;
- $('extra').textContent=(night?`Incluye suplemento nocturno de ${N.night} €. `:'')+'Equipaje, peajes y 60 min de espera incluidos.';
+ $('tsub').textContent=ret?T.total_ret:T.total_one;
+ $('veh').innerHTML=`<b>${V[vi].n}</b>${fill(T.upto,{n:V[vi].pax})}`;
+ $('extra').textContent=(night?fill(T.night,{n:eur(N.night)})+' ':'')+T.incl;
  return {d,total,ret};
 }
 function msg(){
  const q=quote(),date=$('date').value,[y,m,dd]=(date||'--').split('-');
- const when=date?new Date(+y,m-1,+dd).toLocaleDateString('es-ES',{day:'2-digit',month:'2-digit',year:'numeric'}):'por confirmar';
- return ['Hola, quiero reservar un traslado con North Luxury Transfers:','',`Recogida: ${O[st.from].n}`,`Destino: ${q.d.n}`,`Fecha: ${when}`,`Hora de llegada: ${$('time').value||'por confirmar'}`,`Pasajeros: ${st.pax}`,q.ret?'Ida y vuelta':'Solo ida',`Precio indicado en la web: ${eur(q.total)}`].join('\n');
+ const when=date?new Date(+y,m-1,+dd).toLocaleDateString(LG.locale,{day:'2-digit',month:'2-digit',year:'numeric'}):T.tbc;
+ return [T.hello,'',`${T.m_from}: ${O[st.from].n}`,`${T.m_to}: ${q.d.n}`,`${T.m_date}: ${when}`,`${T.m_time}: ${$('time').value||T.tbc}`,`${T.m_pax}: ${st.pax}`,q.ret?T.m_ret:T.m_one,`${T.m_price}: ${eur(q.total)}`].join('\n');
 }
 const refreshSend=()=>{
  const t=msg(),d=D.find(x=>x.id===st.to);
  $('send').href=`https://wa.me/${WA}?text=${encodeURIComponent(t)}`;
- $('mail').href=`mailto:${N.email}?subject=${encodeURIComponent(`Reserva de traslado: ${O[st.from].n} a ${d.n}`)}&body=${encodeURIComponent(t)}`;
+ $('mail').href=`mailto:${N.email}?subject=${encodeURIComponent(fill(T.subject,{a:O[st.from].n,b:d.n}))}&body=${encodeURIComponent(t)}`;
 };
 function update(redraw){
  $('pax').textContent=st.pax;$('to').value=st.to;
