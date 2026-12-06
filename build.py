@@ -20,11 +20,11 @@ TODAY = datetime.date.today().isoformat()
 # Vehículos. "pi" indica qué precio de la lista "p" de cada destino usa (0, 1 o 2).
 # Para añadir otro vehículo, copia la línea y cambia nombre, plazas, "pi" y foto.
 VEHICLES = [
-    {"n": "Mercedes Clase V", "pax": 7, "bags": 7, "pi": 1, "img": "vclass-lateral.jpg",
-     "d": "Monovolumen VIP con asientos de piel, ideal para familias y grupos pequeños."},
+    {"n": "Mercedes Sprinter", "pax": 13, "pi": 2, "img": "sprinter.jpg",
+     "d": "Minibús VIP de 13 plazas, ideal para grupos, familias grandes y eventos."},
 ]
 
-# Precios de ejemplo: [berlina, Clase V, minibús]. Ahora la web solo usa el del medio (Clase V). m = minutos aprox., km aprox.
+# Precios de ejemplo: [berlina, monovolumen, minibús]. Ahora la web solo usa el último (minibús Sprinter). m = minutos aprox., km aprox.
 # x, y, lx, ly, a = posición en el mapa (no tocar).
 DESTS = [
  {"id":"formentor","slug":"traslado-aeropuerto-palma-formentor","n":"Formentor","zona":"Norte","m":65,"km":75,"p":[150,175,290],"x":735,"y":36,"lx":14,"ly":-12,"a":"start",
@@ -368,7 +368,7 @@ def offers(d):
     <p>{e(vd(v))}</p>
     <div class="amt">{eur(d['p'][v['pi']])}<small>{t('per_vehicle')}</small></div>
     <ul class="incl">
-      <li>{t('incl1', pax=v['pax'], bags=v['bags'])}</li>
+      <li>{t('incl1', pax=v['pax'])}</li>
       <li>{t('incl2')}</li>
       <li>{t('incl3')}</li>
     </ul>
@@ -440,7 +440,7 @@ def home():
 
 <section class="band" id="vehiculo" style="padding-top:0">
   <div class="panel">
-    <img src="{r}media/vclass-frontal.jpg" alt="{e(t('veh_front_alt'))}" loading="lazy" decoding="async">
+    <img src="{r}media/sprinter-interior.jpg" alt="{e(t('veh_front_alt'))}" loading="lazy" decoding="async">
     <div class="cap">
       <h2>{e(vn(v))}</h2>
       <p>{t('veh_p', pax=v['pax'])}</p>
@@ -449,14 +449,14 @@ def home():
   </div>
   <div class="wrap">
     <div class="gal">
-      <figure><img src="{r}media/interior-asientos.jpg" alt="{e(t('gal1_alt'))}" loading="lazy" decoding="async"><figcaption>{t('gal1')}</figcaption></figure>
-      <figure><img src="{r}media/vclass-ruta.jpg" alt="{e(t('gal2_alt'))}" loading="lazy" decoding="async"><figcaption>{t('gal2')}</figcaption></figure>
-      <figure><img src="{r}media/vclass-noche.jpg" alt="{e(t('gal3_alt'))}" loading="lazy" decoding="async"><figcaption>{t('gal3')}</figcaption></figure>
-      <figure><img src="{r}media/vclass-luces.jpg" alt="{e(t('gal4_alt'))}" loading="lazy" decoding="async"><figcaption>{t('gal4')}</figcaption></figure>
+      <figure><img src="{r}media/sprinter-puerta.jpg" alt="{e(t('gal1_alt'))}" loading="lazy" decoding="async"><figcaption>{t('gal1')}</figcaption></figure>
+      <figure><img src="{r}media/sprinter-palmeras.jpg" alt="{e(t('gal2_alt'))}" loading="lazy" decoding="async"><figcaption>{t('gal2')}</figcaption></figure>
+      <figure><img src="{r}media/sprinter-entrada.jpg" alt="{e(t('gal3_alt'))}" loading="lazy" decoding="async"><figcaption>{t('gal3')}</figcaption></figure>
+      <figure><img src="{r}media/sprinter-cabina.jpg" alt="{e(t('gal4_alt'))}" loading="lazy" decoding="async"><figcaption>{t('gal4')}</figcaption></figure>
     </div>
     <ul class="specs">
       <li>{t('spec1', pax=v['pax'])}</li>
-      <li>{t('spec2', bags=v['bags'])}</li>
+      <li>{t('spec2')}</li>
       <li>{t('spec3')}</li>
       <li>{t('spec4')}</li>
       <li>{t('spec5')}</li>

@@ -39,17 +39,17 @@ Están en `site/media/`. Ahora son fotos de bancos de imágenes gratuitos (Unspl
 | --- | --- |
 | `hero-hd.mp4` y `hero.jpg` | Vídeo de la portada en ordenador (horizontal, sin sonido) y la imagen que se ve mientras carga. |
 | `hero.mp4` y `hero-m.jpg` | Lo mismo para móvil: vídeo vertical y ligero, y su imagen de carga. |
-| `vclass-frontal.jpg` | Foto grande de la sección "Nuestro vehículo". |
-| `interior-asientos.jpg`, `vclass-ruta.jpg`, `vclass-noche.jpg`, `vclass-luces.jpg` | Las cuatro fotos pequeñas del vehículo (se ven cuadradas). |
-| `vclass-lateral.jpg` | Foto del vehículo en las páginas de destino. |
+| `sprinter-interior.jpg` | Foto grande de la sección "Nuestro vehículo" (el interior con los asientos). |
+| `sprinter-puerta.jpg`, `sprinter-palmeras.jpg`, `sprinter-entrada.jpg`, `sprinter-cabina.jpg` | Las cuatro fotos pequeñas del vehículo (se ven cuadradas). |
+| `sprinter.jpg` | Foto del vehículo en las páginas de destino. |
 | `aeropuerto.jpg`, `sa-calobra.jpg`, `villa.jpg`, `puerto.jpg` | Las cuatro tarjetas de servicios. |
 | `destino-…jpg` | Una foto por destino (tarjetas y cabecera de cada página). |
 | `tramuntana.jpg` | Fondo del bloque final de la portada (olivar con la Serra de Tramuntana). |
 | `og.jpg` | La imagen que aparece al compartir la web en WhatsApp o en redes. 1200 x 630 px. |
 
-Las fotos del vehículo son de una Mercedes Clase V negra, pero no de la tuya: conviene cambiarlas por fotos reales en cuanto las tengas.
+Las fotos del vehículo son de una Mercedes Sprinter negra de pasajeros, pero no de la tuya: conviene cambiarlas por fotos reales en cuanto las tengas.
 
-El vídeo de la portada está montado a partir de esas mismas fotos (planos con movimiento lento), porque en los bancos gratuitos no hay vídeos de la Clase V. Si grabas un vídeo de tu furgoneta de 10 a 20 segundos, guárdalo como `hero-hd.mp4` (horizontal) y `hero.mp4` (vertical, para móvil) y sustituye también `hero.jpg` y `hero-m.jpg` por una imagen del primer momento del vídeo.
+El vídeo de la portada está montado a partir de esas mismas fotos (planos con movimiento lento), porque en los bancos gratuitos no hay vídeos de una Sprinter de pasajeros. Si grabas un vídeo de tu furgoneta de 10 a 20 segundos, guárdalo como `hero-hd.mp4` (horizontal) y `hero.mp4` (vertical, para móvil) y sustituye también `hero.jpg` y `hero-m.jpg` por una imagen del primer momento del vídeo.
 
 ## El mapa y el texto "Sobre nosotros"
 
